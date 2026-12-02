@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>oral carnet · 口语练习本</title>
+<meta name="description" content="法语和英语口语练习：表达、模拟、练习">
+<style>@font-face{font-family:"Inter Tight";font-weight:300;font-style:normal;font-display:swap;src:url(fonts/inter-tight-latin-300-normal.woff2) format("woff2")}@font-face{font-family:"Inter Tight";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Inter Tight";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Inter Tight";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Inter Tight";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-tight-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}</style>
+<style>
+/* VOICE: light, precise, quietly playful; a modern health-test kit, not a schoolbook
+   IDEA: frosted sachets with colour in motion: crisp dots trailing soft blur
+   PICTURE: each module opens on a frosted hero card with its own moving dots
+   COLOUR and TYPE: pale grey ground, white frosted cards, black ink; colour only in dots (orange/mint, pink/lime, yellow/periwinkle/plum); Inter Tight + Instrument Serif italic
+   LAYOUT: one 720px column, thin step line with a lime dot, three-tab bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#ecece9,#121214);--card:light-dark(rgba(255,255,255,.74),rgba(255,255,255,.055));--solid:light-dark(#ffffff,#1c1c20);
+--ink:light-dark(#111111,#f1f1ef);--mute:light-dark(#6c6c69,#a3a3a0);--edge:light-dark(rgba(17,17,17,.10),rgba(255,255,255,.12));--edge2:light-dark(rgba(17,17,17,.22),rgba(255,255,255,.26));
+--btn:light-dark(#111111,#f1f1ef);--onbtn:light-dark(#ffffff,#111111);--soft:light-dark(#f4f4f2,#232327);
+--lime:#d4ee38;--orange:#ff6a2b;--mint:#cfe6c9;--pink:#ee4f80;--peri:#a9b7f3;--yellow:#f1e84d;--plum:#5c1a60;
+--warn:light-dark(#d8432f,#ff8a76);--warnbg:light-dark(#fdece8,#3a1d1a);--ok:light-dark(#2d7b4f,#8edcae);--okbg:light-dark(#e6f3e3,#18301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+em,.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+header{padding:16px max(5vw,16px) 6px}
+header .in{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.04em;line-height:1}
+header h1 em{font-size:24px;margin-left:4px}
+header small{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+header small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px var(--edge)}
+main{max-width:720px;margin:auto;padding:12px 16px 124px}
+h2{font-size:clamp(26px,5.4vw,36px);line-height:1.08;font-weight:600;letter-spacing:-.025em;margin:8px 0 14px;text-wrap:balance}
+h3{font-size:17px;font-weight:600;margin:20px 0 8px}
+p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.card{position:relative;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:22px;padding:16px 18px;margin:10px 0;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -18px rgba(0,0,0,.18)}
+.card.hi{border-color:var(--edge2);overflow:hidden}
+.card.hi>*{position:relative}
+.glow{position:absolute!important;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;filter:blur(36px);opacity:.38;pointer-events:none}
+.hero{position:relative;overflow:hidden;min-height:168px;border-radius:26px;border:1px solid var(--edge);background:var(--card);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -26px rgba(0,0,0,.25);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;margin:6px 0 16px}
+.hero .art{position:absolute;inset:0;pointer-events:none}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,255,255,.0) 40%,light-dark(rgba(255,255,255,.35),rgba(18,18,20,.35)))}
+.hero .t{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hero b{font-size:clamp(28px,6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.hero b em{font-size:1.02em}
+.hero .sub{position:relative;font-size:14px;color:var(--mute);max-width:min(30em,58%)}
+.bl{position:absolute;transform-origin:0 50%}
+.bl i{position:absolute;left:0;top:0;height:100%;border-radius:999px;filter:blur(7px)}
+.bl s{position:absolute;right:0;top:0;height:100%;aspect-ratio:1;border-radius:50%}
+.ruled{width:100%;min-height:190px;resize:vertical;border:1px solid var(--edge2);border-radius:18px;padding:14px 16px;background:var(--solid);line-height:1.6;font-size:16px}
+.ruled.sm{min-height:124px}
+input[type=text]{width:100%;border:1px solid var(--edge2);border-radius:14px;padding:11px 14px;background:var(--solid);font-size:16px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:46px;border:1px solid var(--btn);border-radius:999px;padding:10px 20px;background:var(--btn);color:var(--onbtn);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--edge2)}
+.btn.quiet{background:var(--solid);color:var(--ink);border-color:var(--edge)}
+.btn.red{background:var(--solid);color:var(--warn);border-color:var(--warn)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.wide{width:100%}
+.seg{display:inline-flex;background:var(--solid);border:1px solid var(--edge);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 15px;min-height:40px;cursor:pointer;color:var(--mute)}
+.seg button.on{background:var(--btn);color:var(--onbtn);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--solid);border:1px solid var(--edge);color:var(--ink);font-weight:500;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--peri)}
+.chip.red::before{background:var(--orange)}.chip.ok::before{background:var(--lime);box-shadow:0 0 0 1px var(--edge2)}
+.chip.red{color:var(--ink)}.chip.ok{color:var(--ink)}
+.track{display:flex;gap:0;overflow-x:auto;margin:4px 0 10px;padding:6px 2px 2px}
+.track span{flex:1 0 auto;position:relative;font-size:12px;color:var(--mute);padding:16px 8px 0 0}
+.track span::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--edge2)}
+.track span::after{content:"";position:absolute;left:0;top:1px;width:9px;height:9px;border-radius:50%;background:var(--solid);border:1px solid var(--edge2)}
+.track span.done{color:var(--ink)}.track span.done::after{background:var(--ink);border-color:var(--ink)}
+.track span.cur{color:var(--ink);font-weight:600}.track span.cur::after{width:13px;height:13px;top:-1px;left:-2px;background:var(--lime);border-color:var(--ink)}
+.lbl{font-size:13px;color:var(--mute);margin:14px 0 6px}
+.w{cursor:help;border-radius:4px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.w:hover{background:light-dark(rgba(212,238,56,.45),rgba(212,238,56,.22))}
+.tgt{font-size:17px}
+.para{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--edge)}
+.para:first-child{border-top:0}
+.tag{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:19px;line-height:1.2;color:var(--ink);white-space:nowrap;min-width:1.4em}
+.ico{width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--solid);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.ico svg{width:17px;height:17px}
+.ico.live{background:var(--orange);border-color:var(--orange);color:#fff}
+.fb li{margin:4px 0}.fb ul{margin:4px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.opt{display:block;width:100%;text-align:left;min-height:48px;border:1px solid var(--edge);background:var(--card);border-radius:18px;padding:12px 16px;margin:7px 0;cursor:pointer}
+.opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--warn);background:var(--warnbg)}
+.tok{border:1px solid var(--edge2);background:var(--solid);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.built{min-height:60px;border:1px dashed var(--edge2);border-radius:18px;padding:7px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;background:var(--card)}
+.big{font-size:clamp(44px,10vw,68px);font-weight:300;letter-spacing:-.04em;line-height:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:300;font-size:32px;letter-spacing:-.02em;white-space:nowrap}
+.timer.over{color:var(--warn)}
+.busy{display:flex;gap:12px;align-items:center;padding:30px 0;color:var(--mute)}
+.busy i{width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px var(--ink);animation:pl 1s ease-in-out infinite alternate}
+@keyframes pl{to{transform:translateX(26px)}}
+@media (prefers-reduced-motion:reduce){.busy i{animation:none}}
+.err{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn);border-radius:16px;padding:10px 14px;margin:10px 0}
+nav{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+nav .in{max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:999px;background:var(--card);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge2);box-shadow:0 14px 34px -16px rgba(0,0,0,.35);pointer-events:auto}
+nav button{border:0;background:transparent;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer}
+nav button svg{width:19px;height:19px}
+nav button.on{color:var(--onbtn);background:var(--btn);font-weight:600}
+#sheet{position:fixed;left:8px;right:8px;bottom:8px;z-index:20;transform:translateY(110%);transition:transform .22s;background:var(--solid);border:1px solid var(--edge2);border-radius:26px;box-shadow:0 -10px 40px rgba(0,0,0,.2);padding:18px 20px calc(22px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto}
+#sheet.open{transform:none}
+@media (prefers-reduced-motion:reduce){#sheet{transition:none}}
+#sheet .in{max-width:680px;margin:auto}
+.topic{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;cursor:pointer;width:100%;text-align:left}
+.topic b{font-size:18px;font-weight:600}
+.dots{grid-row:span 2;display:flex;gap:3px}
+.dots span{width:10px;height:10px;border-radius:50%}
+.n{font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0}
+.tabs button{flex:none;border:1px solid var(--edge);background:var(--solid);color:var(--mute);border-radius:999px;padding:8px 15px;min-height:40px;cursor:pointer}
+.tabs button.on{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+.bar{height:3px;background:var(--edge);border-radius:3px;margin:12px 0 18px;position:relative}
+.bar div{height:3px;border-radius:3px;background:var(--ink);position:relative}
+.bar div::after{content:"";position:absolute;right:-6px;top:-5px;width:13px;height:13px;border-radius:50%;background:var(--lime);border:1px solid var(--ink)}
+#partial{font-size:14px;color:var(--mute);min-height:20px;font-style:italic}
+details.card summary,details summary{cursor:pointer}
+.miss{background:rgba(255,106,43,.16);border-bottom:2px solid var(--orange);border-radius:3px;padding:0 2px}
+.gotit{border-bottom:2px solid var(--lime);font-weight:600}
+.hole{display:inline-block;height:1.05em;vertical-align:-.18em;border-bottom:2px solid var(--ink);margin:0 1px}
+.blank{border:0;border-bottom:2px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:2px 6px;font-size:17px;max-width:100%}
+.prog{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:6px 0}.prog b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>oral<em>carnet</em></h1><span class="row" style="gap:10px"><small id="sync">存在本设备</small><button class="ico" id="gear" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div></header>
+<main id="view"><div class="busy"><i></i>正在打开…</div></main>
+<nav><div class="in">
+ <button data-tab="express"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>表达</button>
+ <button data-tab="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>模拟</button>
+ <button data-tab="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>练习</button>
+</div></nav>
+<div id="sheet" role="dialog" aria-label="词义"><div class="in" id="sheetIn"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nid=()=>Math.random().toString(36).slice(2,10);
+const DAY=864e5, INT=[0,1,3,7,16,35];
+const arr=v=>Array.isArray(v)?v:[];
+const view=$('#view');
+const LN={fr:'French',en:'English'};
+const STRUCTS={
+ 'PREP':[['P','Point'],['R','Reason'],['E','Example'],['P','Point again']],
+ 'STAR':[['S','Situation'],['T','Task'],['A','Action'],['R','Result']],
+ 'SCQA':[['S','Situation'],['C','Complication'],['Q','Question'],['A','Answer']],
+ '现在-过去-未来':[['Now','Present'],['Past','Past'],['Next','Future']],
+ '项目结构':[['Pb','Problem'],['Proc','Process & research'],['Dec','Key decisions'],['Res','Result & reflection']],
+ '观点+步骤+经历':[['P','Approach'],['Steps','Steps'],['Ex','Past example']],
+ '金字塔':[['C','Conclusion'],['1','Reason 1'],['2','Reason 2'],['3','Reason 3']]
+};
+const toSteps=n=>(STRUCTS[n]||STRUCTS.PREP).map(([tag,label])=>({tag,label}));
+const ICON={
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>',
+ say:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>'
+};
+
+let DB={topics:[]};
+const cap={sample:null,tts:null,dict:null,db:null,uid:null};
+let syncNote='存在本设备', tab='express', busy=null, errMsg='', micTarget=null, listening=false, sayList=[];
+const newX=()=>({step:0,material:'',lang:'fr',level:'B2',dur:60,an:null,scene:'口语',topicSel:'new',newName:'',star:[],structMode:'generic',structName:'PREP',steps:[],qa:[],fin:null,rmode:0,rcheck:null,sel:[],done:null});
+let X=newX();
+let S={phase:'setup',type:'面试',topicId:'new',newName:'',company:'',lang:'fr',secs:90,fu:2,count:4,log:[],cur:null,fuLeft:0,report:null,start:0,review:null,rev:null};
+let P={topicId:null,tab:'paras',sess:null};
+
+/* ---------- storage ---------- */
+let saveT=null, chain=Promise.resolve();
+function paintSync(){const e=$('#sync');if(e)e.textContent=syncNote}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{
+ try{localStorage.setItem('oral.v1',JSON.stringify(DB))}catch(e){}
+ if(cap.db&&cap.uid){const ref=cap.db.doc('data/users/'+cap.uid+'/state');
+  chain=chain.then(()=>ref.set({topics:DB.topics,v:1})).then(()=>{syncNote='已同步';paintSync()}).catch(()=>{syncNote='同步失败，已存在本机';paintSync()})}
+},600)}
+try{const s=localStorage.getItem('oral.v1');if(s){const d=JSON.parse(s);if(d&&Array.isArray(d.topics))DB=d}}catch(e){}
+const topic=id=>DB.topics.find(t=>t.id===id);
+function mkTopic(name,lang,kind){const t={id:nid(),name:name||'新主题',lang,kind,company:'',texts:[],paras:[],moves:[],errors:[],items:[],created:Date.now()};DB.topics.unshift(t);return t}
+const dueCount=t=>arr(t.items).filter(i=>(i.due||0)<=Date.now()).length;
+
+/* ---------- AI ---------- */
+const PRESETS={zhipu:{name:'智谱 GLM（免费模型）',base:'https://open.bigmodel.cn/api/paas/v4',model:'glm-4-flash',key:'https://open.bigmodel.cn/usercenter/apikeys'},deepseek:{name:'DeepSeek',base:'https://api.deepseek.com',model:'deepseek-chat',key:'https://platform.deepseek.com/api_keys'},custom:{name:'自定义（OpenAI 兼容）',base:'',model:'',key:''}};
+let AIC={p:'zhipu',base:PRESETS.zhipu.base,model:PRESETS.zhipu.model,key:'',proxy:''};
+try{const s=localStorage.getItem('oral.ai');if(s)AIC=Object.assign(AIC,JSON.parse(s))}catch(e){}
+const aiReady=()=>!!(cap.sample||(AIC.key&&AIC.base&&AIC.model));
+function parseJSON(t){t=String(t||'').replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,'');const m=t.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:t)}
+async function callAPI(prompt,useFormat){
+ const url0=AIC.base.replace(/\/+$/,'')+'/chat/completions';
+ const url=AIC.proxy?AIC.proxy.replace(/\/+$/,'')+'/?target='+encodeURIComponent(url0):url0;
+ const body={model:AIC.model,messages:[{role:'system',content:'You output only valid JSON.'},{role:'user',content:prompt}],temperature:0.4};
+ if(useFormat)body.response_format={type:'json_object'};
+ let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+AIC.key},body:JSON.stringify(body)})}
+ catch(e){throw new Error('连不上 AI 服务。可能是网络问题，或者这个服务不允许网页直接调用（见设置里的「中转地址」）。')}
+ if(!r.ok){const t=await r.text().catch(()=>'');const err=new Error(r.status===401?'API Key 不对，去设置里检查一下':r.status===429?'请求太频繁或免费额度用完了，稍后再试':'AI 服务返回错误 '+r.status+(t?'：'+t.slice(0,140):''));err.status=r.status;throw err}
+ const j=await r.json();return parseJSON(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)}
+async function ai(prompt,tier){const s=cap.sample;
+ if(!s){if(!aiReady())throw new Error('还没有设置 AI：点右上角的齿轮，填入 API Key');
+  try{return await callAPI(prompt,true)}catch(e){if(e.status===400)return await callAPI(prompt,false);if(e instanceof SyntaxError)return await callAPI(prompt,false);throw e}}
+ const o={modelTier:tier||'default'};
+ if(typeof s.json==='function')return await s.json(prompt,o);
+ const r=await s(prompt,o);const m=String(r.text||'').match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:r.text)}
+const coach=(lang,level)=>`You are a speaking coach for a Chinese design student living in France who practises ${LN[lang]} (level ${level||'B2'}). She learns by understanding patterns, never by rote, and wants to express HER OWN ideas. Keep ${LN[lang]} as the working language: every question, hint, example, gloss and model answer is in ${LN[lang]}. Use short Simplified Chinese only to explain a rule or why something changed. Natural, idiomatic B2-C1 wording, not rare words. Never invent experiences or numbers she did not give. Reply with JSON only, exactly matching the schema.`;
+async function run(msg,fn){busy=msg;errMsg='';render();try{await fn()}catch(e){errMsg=(e&&(e.message||e.code))?String(e.message||e.code):'出了点问题，请再试一次'}busy=null;render()}
+
+/* ---------- small renderers ---------- */
+function tw(text,lang){return `<span data-lang="${esc(lang)}">`+String(text??'').split(/(\s+)/).map(p=>/^\s+$/.test(p)||!p?esc(p):`<span class="w">${esc(p)}</span>`).join('')+'</span>'}
+function say(text,lang,slow){if(!cap.tts)return '';sayList.push({t:String(text||'').slice(0,1900),l:lang,r:slow?.75:1});return slow?`<button class="btn quiet" style="min-height:40px;padding:6px 14px" data-act="say" data-i="${sayList.length-1}">慢速</button>`:`<button class="ico" data-act="say" data-i="${sayList.length-1}" aria-label="朗读">${ICON.say}</button>`}
+function mic(id){if(!cap.dict)return '';const on=listening&&micTarget===id;return `<button class="ico${on?' live':''}" data-act="mic" data-id="${id}" aria-label="${on?'停止':'语音输入'}">${on?ICON.stop:ICON.mic}</button>`}
+const seg=(name,opts,val)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-act="seg" data-name="${name}" data-v="${esc(v)}" class="${String(v)===String(val)?'on':''}">${esc(l)}</button>`).join('')}</div>`;
+const trackHtml=(names,cur)=>`<div class="track">${names.map((n,i)=>`<span class="${i<cur?'done':i===cur?'cur':''}">${esc(n)}</span>`).join('')}</div>`;
+const busyHtml=()=>busy?`<div class="busy"><i></i>${esc(busy)}</div>`:'';
+const errHtml=()=>errMsg?`<div class="err">${esc(errMsg)}</div>`:'';
+const PAL={express:[['#ff6a2b','#cfe6c9'],['#cfe6c9','#ff6a2b'],['#ff6a2b','#ffb38a'],['#5c1a60','#ff6a2b']],sim:[['#ee4f80','#f7b6c8'],['#d4ee38','#ee4f80'],['#f7b6c8','#ee4f80'],['#ee4f80','#ffd1de']],practice:[['#a9b7f3','#f1e84d'],['#5c1a60','#a9b7f3'],['#a9b7f3','#f1e84d'],['#a9b7f3','#d9e0ff']]};
+const LAY=[[50,60,30,110,-28,1],[64,10,22,84,24,0],[66,46,38,130,-58,1],[86,4,20,66,35,0],[84,66,28,90,-18,1],[56,-10,16,56,62,0]];
+function art(mod){const pal=PAL[mod];return '<div class="art" aria-hidden="true">'+LAY.map(([x,y,s,len,ang,sharp],k)=>{const [head,tail]=pal[k%pal.length];return `<div class="bl" style="left:${x}%;top:${y}%;width:${len}px;height:${s}px;transform:rotate(${ang}deg)"><i style="width:${len}px;background:linear-gradient(90deg,transparent,${tail} 75%)"></i><s style="background:${head};${sharp?'':'filter:blur(3px);opacity:.8'}"></s></div>`}).join('')+'</div>'}
+const hero=(mod,zh,it,sub,right)=>`<div class="hero">${art(mod)}<div class="t"><b>${zh} <em>${it}</em></b>${right||''}</div><div class="sub">${sub}</div></div>`;
+const glow=mod=>`<span class="glow" style="background:${PAL[mod][0][0]}"></span>`;
+const list=a=>arr(a).length?`<ul>${arr(a).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+
+/* ================= EXPRESS ================= */
+const XSTEPS=['素材','主题','拆解','结构','问答','正文','复述','保存'];
+function pAnalyze(){const L=LN[X.lang];return coach(X.lang,X.level)+`
+TASK: analyse the material or question below.
+Existing topics: ${JSON.stringify(DB.topics.map(t=>t.name))}
+Return {"scene":"口语"|"写作"|"答辩"|"面试","topic":{"existing":"an existing topic name that fits, or empty","suggest":"short new topic name, 2-5 words"},"core":"core idea in one ${L} sentence","key":[{"chunk":"useful chunk or collocation from the material (never a lone word)","gloss":"simple ${L} explanation"}] (5-6 items),"structure":{"name":one of ${Object.keys(STRUCTS).map(k=>JSON.stringify(k)).join('|')},"why":"一句中文：为什么用这个结构"},"worth":true|false (is the material itself well argued enough to learn its logic),"dec":null or {"parts":[{"role":"function of this part in ${L} (opening, claim, evidence, concession, close...)","sum":"short ${L} summary"}],"links":[{"between":"part n -> part m","how":"${L} label (cause, contrast, example, escalation...) + 中文半句"}],"moves":[{"name":"手法名（中文）","quote":"exact sentence from the material","why":"一句中文：为什么有效"}] (3-5),"steps":[{"tag":"1-4 letter tag","label":"what this step does, short ${L}"}] (the author's own skeleton, 3-5 steps)}.
+If the input is only a question, worth=false and dec=null. For interview questions use scene 面试 and STAR, 现在-过去-未来, 观点+步骤+经历 or PREP.
+MATERIAL:
+"""${X.material.slice(0,7000)}"""`}
+function ctx(){return `MATERIAL (may be only a question):
+"""${X.material.slice(0,5000)}"""
+STRUCTURE ${X.structMode==='author'?"(she BORROWS THE AUTHOR'S skeleton)":X.structName}: ${X.steps.map((s,i)=>`${i+1}.[${s.tag}] ${s.label}`).join('  ')}
+${X.structMode==='author'&&X.an&&X.an.dec?'Author moves: '+JSON.stringify(arr(X.an.dec.moves))+'\n':''}LENGTH: the whole text must take about ${X.dur} seconds to say (about ${Math.round(X.dur*2.2)} words in total, so about ${Math.round(X.dur*2.2/Math.max(1,X.steps.length||4))} words per step). Keep every section within this budget; short, clear sentences.
+Sections already written: ${JSON.stringify(X.qa.filter(q=>q.fb).map(q=>q.fb.section))}`}
+const qSchema=L=>`{"q":"question in ${L}","hint":"short hint in ${L}","starter":"opening sentence frame in ${L}","tip":"if she borrows the author's skeleton: which author move to try here (中文半句), else empty"}`;
+function pFirst(){return coach(X.lang,X.level)+`\n${ctx()}\nTASK: ask the question for step 1 only. Return ${qSchema(LN[X.lang])}`}
+function pFeed(i,ans){const L=LN[X.lang],last=i>=X.steps.length-1;return coach(X.lang,X.level)+`
+${ctx()}
+TASK: she answered step ${i+1} [${X.steps[i].tag} ${X.steps[i].label}] (her answer may mix Chinese):
+"""${ans}"""
+Checkpoints: idea first; one idea per paragraph; every sentence logically linked; concrete evidence; precise words; cut what does not push the point.
+Return {"praise":"一句具体的肯定（中文）","content":[{"ok":true|false,"t":"中文短句：和作者意思一致/偏差/漏掉的重点"}] (empty array if there is no real material),"logic":["中文：最多2个逻辑或结构问题，说明对应哪个检查点"],"author":"${X.structMode==='author'?'中文一行：作者在这一步怎么写，你怎么写':'empty string'}","lang":[{"rule":"中文规律","wrong":"her words","right":"corrected ${L}"}] (max 4, recurring patterns only),"zh":[{"zh":"Chinese she used","t":"${L}"}],"section":"this step rewritten as a polished ${L} passage: stronger logic, HER ideas only","next":${last?'null':qSchema(L)+' for step '+(i+2)}}`}
+function pFinal(){const L=LN[X.lang];return coach(X.lang,X.level)+`
+${ctx()}
+TASK: assemble the final speaking text from these sections: ${JSON.stringify(X.qa.map((q,i)=>({tag:X.steps[i].tag,section:(q.fb&&q.fb.section)||q.answer})))}
+Rules: strictly follow the structure, one paragraph per step, one idea said once, at most 2 contrast connectors overall, about ${X.dur} seconds spoken in total (about ${Math.round(X.dur*2.2)} words); cut rather than exceed.
+Return {"title":"the question this text answers, short ${L}","paras":[{"tag":"step tag","text":"${L} paragraph"}],"skeleton":[{"tag":"step tag","keys":"3-6 ${L} keywords"}],"why":["中文：为什么这样改（对应一个检查点或结构要求）"] (2-4),"added":["中文：教练补充的内容"],"cover":[{"point":"author's point, short ${L}","ok":true|false}] (empty if no real material)}`}
+function pRetell(att){return coach(X.lang,X.level)+`
+Reference text: ${JSON.stringify(X.fin.paras.map(p=>p.text))}
+Her retelling (not word for word, judge ideas, structure and key chunks):
+"""${att}"""
+Return {"got":["中文短句：讲到的"],"miss":["中文短句：漏掉或说错的"],"tip":"一句中文建议"}`}
+function renderExpress(){
+ let h=trackHtml(XSTEPS,Math.min(X.step,7));
+ const L=X.lang;
+ if(X.step===0){
+  h+=hero('express','表达','Expression','今天想说什么？放入文章、播客稿、笔记，或一个面试问题。')+`
+  <div class="lbl">素材</div>
+  <textarea id="mat" class="ruled" placeholder="粘贴文字，或者点麦克风说出来…">${esc(X.material)}</textarea>
+  <div class="row" style="margin-top:6px">${mic('mat')}<span id="partial"></span></div>
+  <div class="lbl">语言</div>${seg('xlang',[['fr','Français'],['en','English']],X.lang)}
+  <div class="lbl">难度</div>${seg('xlevel',[['B1','B1'],['B2','B2'],['C1','C1']],X.level)}
+  <div class="lbl">表达时长（说完整篇大概多久）</div>${seg('xdur',[[30,'30 秒'],[60,'1 分钟'],[90,'1.5 分钟'],[120,'2 分钟']],X.dur)}
+  <p style="margin-top:18px"><button class="btn wide" data-act="analyze">分析素材</button></p>`;
+ }
+ else if(X.step===1){const a=X.an;const exist=DB.topics.find(t=>t.name===(a.topic&&a.topic.existing));
+  h+=`<h2>放进哪个主题？</h2>
+  <div class="lbl">AI 推荐</div>
+  ${exist?`<button class="opt ${X.topicSel===exist.id?'on':''}" data-act="tsel" data-v="${exist.id}"><span class="chip">推荐</span> ${esc(exist.name)}</button>`:''}
+  <button class="opt ${X.topicSel==='new'?'on':''}" data-act="tsel" data-v="new">${exist?'':'<span class="chip">推荐</span> '}新建主题</button>
+  ${X.topicSel==='new'?`<input type="text" id="newName" value="${esc(X.newName)}" aria-label="新主题名称">`:''}
+  ${DB.topics.filter(t=>t!==exist).length?`<div class="lbl">其他主题</div>`+DB.topics.filter(t=>t!==exist).map(t=>`<button class="opt ${X.topicSel===t.id?'on':''}" data-act="tsel" data-v="${t.id}">${esc(t.name)}</button>`).join(''):''}
+  <div class="lbl">场景</div>${seg('scene',[['口语','口语'],['写作','写作'],['答辩','答辩'],['面试','面试']],X.scene)}
+  <div class="card"><div class="lbl" style="margin-top:0">Core idea</div><p class="tgt">${tw(a.core,L)}</p>
+  <div class="lbl">Key expressions</div>${arr(a.key).map(k=>`<p><b>${tw(k.chunk,L)}</b> <span class="mute">— ${esc(k.gloss)}</span></p>`).join('')}</div>
+  <p class="mute">长按任意外语单词，可以看目标语言的解释。</p>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="xback">上一步</button><button class="btn" data-act="toDec">${a.dec?'下一步：拆解原文':'下一步：选结构'}</button></div>`;
+ }
+ else if(X.step===2){const d=X.an.dec;
+  h+=`<h2>拆解原文</h2><p class="mute">先看懂作者怎么组织、怎么衔接，再决定要不要借用他的结构。</p>
+  <div class="card"><div class="lbl" style="margin-top:0">核心观点</div><p class="tgt">${tw(X.an.core,L)}</p></div>
+  <h3>结构图</h3><div class="card">${arr(d.parts).map((p,i)=>`<div class="para"><span class="tag">${i+1}</span><div><span class="chip">${esc(p.role)}</span><p class="tgt">${tw(p.sum,L)}</p></div><span></span></div>`).join('')}</div>
+  <h3>逻辑连接</h3><div class="card"><table>${arr(d.links).map(l=>`<tr><td style="white-space:nowrap">${esc(l.between)}</td><td>${esc(l.how)}</td></tr>`).join('')}</table></div>
+  <h3>作者手法 <span class="mute">点 ☆ 收藏，之后会出模仿题</span></h3>
+  ${arr(d.moves).map((m,i)=>{const on=X.star.includes(i);return `<div class="card ${on?'hi':''}"><div class="row" style="justify-content:space-between"><b>${esc(m.name)}</b><button class="btn ${on?'':'quiet'}" style="min-height:40px;padding:6px 14px" data-act="star" data-i="${i}" aria-pressed="${on}">${on?'★ 已收藏':'☆ 收藏'}</button></div><p class="tgt"><i>${tw(m.quote,L)}</i></p><p class="mute">${esc(m.why)}</p></div>`}).join('')}
+  <h3>词块</h3><div class="card">${arr(X.an.key).map(k=>`<p><b>${tw(k.chunk,L)}</b> <span class="mute">— ${esc(k.gloss)}</span></p>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="xback">上一步</button><button class="btn" data-act="go3">下一步：选结构</button></div>`;
+ }
+ else if(X.step===3){const a=X.an;const d=a.dec;const gs=toSteps(X.structName);
+  h+=`<h2>用什么结构来说？</h2>
+  <button class="opt ${X.structMode==='generic'?'on':''}" data-act="smode" data-v="generic"><b>通用结构</b><br><span class="mute">${esc(a.structure&&a.structure.why)}</span></button>
+  ${X.structMode==='generic'?`<div class="card"><div class="lbl" style="margin-top:0">选择结构</div>${seg('struct',Object.keys(STRUCTS).map(k=>[k,k]),X.structName)}
+   <div class="lbl">骨架</div><p>${gs.map(s=>`<span class="chip red">${esc(s.tag)}</span> ${esc(s.label)}`).join(' → ')}</p></div>`:''}
+  ${d?`<button class="opt ${X.structMode==='author'?'on':''}" data-act="smode" data-v="author"><b>借用作者的结构</b><br><span class="mute">按原文的骨架，说你自己的内容</span></button>
+  ${X.structMode==='author'?`<div class="card"><div class="lbl" style="margin-top:0">作者的骨架</div><p>${arr(d.steps).map(s=>`<span class="chip red">${esc(s.tag)}</span> ${esc(s.label)}`).join(' → ')}</p></div>`:''}`:''}
+  <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="xback">上一步</button><button class="btn" data-act="startQA">开始</button></div>`;
+ }
+ else if(X.step===4){const i=X.qa.length-1,q=X.qa[i];
+  h+=`<div class="row" style="margin-bottom:6px">${X.steps.map((s,k)=>`<span class="chip ${k<i||(k===i&&q.fb)?'ok':k===i?'red':''}">${esc(s.tag)}</span>`).join('')}</div>`;
+  h+=X.qa.slice(0,i).map((p,k)=>`<details class="card"><summary><b>${esc(X.steps[k].tag)}</b> · ${esc(p.q)}</summary><p class="tgt">${tw(p.fb?p.fb.section:p.answer,L)}</p></details>`).join('');
+  h+=`<div class="card hi">${glow('express')}<div class="lbl" style="margin-top:0">${esc(X.steps[i].tag)} · ${esc(X.steps[i].label)}</div>
+   <div class="row" style="flex-wrap:nowrap;align-items:flex-start;justify-content:space-between"><p class="tgt" style="font-weight:600">${tw(q.q,L)}</p>${say(q.q,L)}</div>
+   <p class="mute">${tw(q.hint,L)}</p><p><span class="chip">Starter</span> ${tw(q.starter,L)}</p>${q.tip?`<p><span class="chip red">作者手法</span> ${esc(q.tip)}</p>`:''}</div>`;
+  if(!q.fb){h+=`<textarea id="ans" class="ruled sm" placeholder="用外语回答，夹杂中文或者写关键词都可以…">${esc(q.answer||'')}</textarea>
+   <div class="row" style="margin-top:6px">${mic('ans')}<span id="partial"></span></div>
+   <p><button class="btn wide" data-act="answer">提交</button></p>`}
+  else{const f=q.fb;
+   h+=`<div class="card"><p class="mute">你的回答</p><p>${esc(q.answer)}</p></div><div class="card fb">
+   <p><span class="chip ok">做对了</span> ${esc(f.praise)}</p>
+   ${arr(f.content).length?`<div class="lbl">内容对照</div><ul>${arr(f.content).map(c=>`<li>${c.ok?'✓':'⚠'} ${esc(c.t)}</li>`).join('')}</ul>`:''}
+   ${arr(f.logic).length?`<div class="lbl">表达逻辑</div>${list(f.logic)}`:''}
+   ${f.author?`<div class="lbl">和作者对比</div><p>${esc(f.author)}</p>`:''}
+   ${arr(f.lang).length?`<div class="lbl">语言规律</div><table><tr><th>规律</th><th>你说的 → 改成</th></tr>${arr(f.lang).map(r=>`<tr><td>${esc(r.rule)}</td><td>${esc(r.wrong)} → <b>${tw(r.right,L)}</b></td></tr>`).join('')}</table>`:''}
+   ${arr(f.zh).length?`<div class="lbl">你用中文说的部分</div>${arr(f.zh).map(z=>`<p>${esc(z.zh)} → <b>${tw(z.t,L)}</b></p>`).join('')}`:''}
+   <div class="lbl">这一部分整理好</div><div class="row" style="flex-wrap:nowrap;align-items:flex-start;justify-content:space-between"><p class="tgt">${tw(f.section,L)}</p>${say(f.section,L)}</div></div>
+   <div class="row"><button class="btn ghost" data-act="redo">重答这一步</button>${f.next?`<button class="btn" data-act="nextQ">下一个问题</button>`:`<button class="btn" data-act="final">生成完整正文</button>`}</div>`}
+ }
+ else if(X.step===5){const f=X.fin;
+  h+=`<h2>${tw(f.title,L)}</h2><div class="card">${arr(f.paras).map(p=>`<div class="para"><span class="tag">${esc(p.tag)}</span><p class="tgt" style="margin:0">${tw(p.text,L)}</p>${say(p.text,L)}</div>`).join('')}</div>
+  <div class="lbl">为什么这样改</div>${list(f.why)}
+  ${arr(f.added).length?`<div class="lbl">我补充的内容</div>${list(f.added)}`:''}
+  ${arr(f.cover).length?`<div class="lbl">和作者观点对照</div><table>${arr(f.cover).map(c=>`<tr><td>${tw(c.point,L)}</td><td>${c.ok?'<span class="chip ok">讲到了</span>':'<span class="chip red">没讲</span>'}</td></tr>`).join('')}</table>`:''}
+  <p style="margin-top:16px"><button class="btn wide" data-act="go6">去复述</button></p>`;
+ }
+ else if(X.step===6){const f=X.fin;const m=X.rmode;
+  h+=`<h2>复述</h2><p class="mute">不用逐字背。一遍遍减少提示，最后什么都不看自己说。</p>
+  ${seg('rmode',[[0,'全文'],[1,'关键词'],[2,'结构'],[3,'空白']],m)}
+  <div class="card">${m===0?arr(f.paras).map(p=>`<div class="para"><span class="tag">${esc(p.tag)}</span><p class="tgt" style="margin:0">${tw(p.text,L)}</p>${say(p.text,L)}</div>`).join(''):m===1?arr(f.skeleton).map(s=>`<p><span class="tag">${esc(s.tag)}</span> ${tw(s.keys,L)}</p>`).join(''):m===2?`<p>${arr(f.paras).map(p=>`<span class="chip red">${esc(p.tag)}</span>`).join(' → ')}</p>`:'<p class="mute">什么都不看，自己说一遍。</p>'}</div>
+  ${m===3?`<textarea id="rt" class="ruled sm" placeholder="点麦克风说出来，或者打字…"></textarea><div class="row" style="margin-top:6px">${mic('rt')}<span id="partial"></span><button class="btn quiet" data-act="rcheck">和正文对比</button></div>`:`<p><button class="btn quiet" data-act="rnext">下一遍：减少提示</button></p>`}
+  ${X.rcheck?`<div class="card fb"><div class="lbl" style="margin-top:0">讲到的</div>${list(X.rcheck.got)}<div class="lbl">漏掉或说错的</div>${list(X.rcheck.miss)}<p><b>${esc(X.rcheck.tip)}</b></p></div>`:''}
+  <p style="margin-top:16px"><button class="btn wide" data-act="go7">去保存</button></p>`;
+ }
+ else if(X.step===7){const f=X.fin;const t=X.topicSel==='new'?null:topic(X.topicSel);
+  h+=`<h2>选择要练的段落</h2><p class="mute">保存到主题：<b>${esc(t?t.name:(X.newName||'新主题'))}</b>。保存后会自动把段落拆成句子，按句子 → 段落 → 全文来练。</p>
+  ${arr(f.paras).map((p,i)=>{const on=X.sel.includes(i);return `<button class="opt ${on?'on':''}" data-act="psel" data-i="${i}" aria-pressed="${on}"><span class="tag">${on?'✓ ':''}${esc(p.tag)}</span> <span class="tgt">${esc(p.text)}</span></button>`}).join('')}
+  <p class="mute">另外会保存：${X.star.length} 个收藏的手法，以及这次问答里发现的语言规律。</p>
+  <p><button class="btn wide" data-act="saveX" ${X.sel.length?'':'disabled'}>保存并生成练习</button></p>`;
+ }
+ else if(X.step===8){const d=X.done;
+  h+=`<h2>保存好了</h2><div class="card"><div class="row" style="gap:28px"><div><div class="big n">${d.p}</div><div class="mute">段落</div></div><div><div class="big n">${d.m}</div><div class="mute">手法</div></div><div><div class="big n">${d.i}</div><div class="mute">句子</div></div></div></div>
+  <div class="row"><button class="btn" data-act="toPractice" data-v="${d.t}">去练习</button><button class="btn ghost" data-act="newX">再表达一篇</button></div>`;
+ }
+ return h;
+}
+
+/* ================= SIMULATION ================= */
+function simCtx(t){return t?`Her prepared pieces: ${JSON.stringify(arr(t.texts).map(x=>({title:x.title,text:arr(t.paras).filter(p=>p.textId===x.id).map(p=>p.text).join(' ').slice(0,700)})).slice(0,8))}`:'No prepared pieces yet.'}
+function pSimQ(t){const L=LN[S.lang];return coach(S.lang,'B2')+`
+You are a ${S.type==='答辩'?'design school jury member':'recruiter interviewing a design student for an internship or job'}. Speak ${L}.
+${S.type==='面试'?'Company and job info she gave: """'+String(S.company).slice(0,3000)+'"""':'Project info: """'+String(S.company).slice(0,3000)+'"""'}
+${simCtx(t)}
+Questions already asked: ${JSON.stringify(S.log.map(l=>l.q))}
+Ask the NEXT main question; vary the types (about her, behavioural, motivation, project, weakness, situational). Return {"q":"${L} question"}`}
+function pFollow(q,a){return coach(S.lang,'B2')+`
+You are the ${S.type==='答辩'?'jury':'interviewer'}. Your question: "${q}". Her answer: """${a}"""
+If a real ${S.type==='答辩'?'jury':'interviewer'} would dig deeper (why this choice, what would you change, what was YOUR part, give a number), return {"follow":"one short ${LN[S.lang]} follow-up"}, otherwise {"follow":""}.`}
+function pReport(t){return coach(S.lang,'B2')+`
+Mock ${S.type} transcript: ${JSON.stringify(S.log)}
+${simCtx(t)}
+Return {"summary":"两句中文总评","items":[{"q":"question","structure":"中文：用了什么结构 / 应该用什么","content":"中文：内容好在哪、缺什么","lang":[{"wrong":"her words","right":"${LN[S.lang]}"}] (max 3),"match":"title of the matching prepared piece, or empty","gap":true|false (true if she clearly had nothing prepared or answered weakly)}]}`}
+function pReview(r,ans){const L=LN[r.lang];return coach(r.lang,'B2')+`
+One week ago she prepared this text for "${r.title}": ${JSON.stringify(r.paras)}
+Now, without notes, she answered: """${ans}"""
+Return {"kept":["中文：还记得的"],"lost":["中文：忘掉或变弱的"],"better":"中文：新回答比原来好的地方，没有就留空","merged":[{"tag":"same tags as the original","text":"${L} paragraph combining the best of both"}]}`}
+
+function renderSim(){
+ let h='';
+ if(S.phase==='setup'){
+  const cands=DB.topics.filter(t=>S.type!=='面试'||t.kind==='interview');
+  h+=hero('sim','模拟','Simulation','在真实压力下检验：计时作答、追问，最后看报告。')+`${seg('stype',[['面试','面试'],['答辩','答辩'],['回顾','回顾重答']],S.type)}`;
+  if(S.type==='回顾'){
+   const all=[];DB.topics.forEach(t=>arr(t.texts).forEach(x=>all.push({t,x})));all.sort((a,b)=>a.x.date-b.x.date);
+   h+=`<p class="mute">选一篇以前准备过的内容，不看提示再答一次。超过 7 天的排在前面。</p>`+(all.length?all.map(({t,x})=>{const days=Math.floor((Date.now()-x.date)/DAY);return `<button class="opt" data-act="revPick" data-t="${t.id}" data-x="${x.id}"><b>${esc(x.title)}</b><br><span class="mute">${esc(t.name)} · ${days} 天前</span> ${days>=7?'<span class="chip red">该回顾了</span>':''}</button>`}).join(''):'<div class="card mute">还没有保存过内容。先去「表达」做一篇。</div>');
+  }else{
+   h+=`<div class="lbl">主题</div>${cands.map(t=>`<button class="opt ${S.topicId===t.id?'on':''}" data-act="ssel" data-v="${t.id}">${esc(t.name)} <span class="mute">· ${arr(t.texts).length} 篇准备</span></button>`).join('')}
+   <button class="opt ${S.topicId==='new'?'on':''}" data-act="ssel" data-v="new">新建${S.type==='面试'?'面试':''}主题</button>
+   ${S.topicId==='new'?`<input type="text" id="sName" placeholder="${S.type==='面试'?'公司 / 岗位，例如 Decathlon · UX intern':'项目名称'}" value="${esc(S.newName)}">`:''}
+   <div class="lbl">${S.type==='面试'?'公司和岗位信息（招聘启事、官网介绍）':'项目信息'}</div>
+   <textarea id="sCo" class="ruled sm" placeholder="粘贴进来，AI 会按这些信息提问">${esc(S.company)}</textarea>
+   <div class="lbl">语言</div>${seg('slang',[['fr','Français'],['en','English']],S.lang)}
+   <div class="lbl">每题时长</div>${seg('secs',[[60,'60 秒'],[90,'90 秒'],[120,'120 秒']],S.secs)}
+   <div class="lbl">追问强度</div>${seg('fu',[[0,'不追问'],[1,'1 轮'],[2,'2 轮'],[3,'3 轮']],S.fu)}
+   <div class="lbl">题数</div>${seg('count',[[3,'3'],[4,'4'],[5,'5']],S.count)}
+   <p style="margin-top:18px"><button class="btn wide" data-act="simStart">开始模拟</button></p>`;
+  }
+ }
+ else if(S.phase==='run'){const c=S.cur;const main=S.log.filter(l=>!l.f).length+(c&&!c.f?1:0);
+  h+=`<div class="row" style="justify-content:space-between"><span class="chip">${esc(S.type)} · 第 ${main} / ${S.count} 题${c&&c.f?' · 追问':''}</span><span class="timer" id="timer">0:00</span></div>
+  <div class="card hi">${glow('sim')}<div class="row" style="flex-wrap:nowrap;align-items:flex-start;justify-content:space-between"><p class="tgt" style="font-weight:600;margin:0">${tw(c.q,S.lang)}</p>${say(c.q,S.lang)}</div></div>
+  <textarea id="sAns" class="ruled sm" placeholder="点麦克风开口回答（也可以打字）"></textarea>
+  <div class="row" style="margin-top:6px">${mic('sAns')}<span id="partial"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="simAnswer">回答完毕</button><button class="btn ghost" data-act="simEnd">结束，看报告</button></div>`;
+ }
+ else if(S.phase==='report'){const r=S.report;
+  h+=`<h2>模拟报告</h2><div class="card"><p>${esc(r.summary)}</p></div>`+arr(r.items).map(it=>`<div class="card fb">
+   <p class="tgt"><b>${tw(it.q,S.lang)}</b></p>
+   <div class="lbl">结构</div><p>${esc(it.structure)}</p><div class="lbl">内容</div><p>${esc(it.content)}</p>
+   ${arr(it.lang).length?`<div class="lbl">语言</div>${arr(it.lang).map(l=>`<p>${esc(l.wrong)} → <b>${tw(l.right,S.lang)}</b></p>`).join('')}`:''}
+   ${it.match?`<p><span class="chip ok">对应已准备</span> ${esc(it.match)}</p>`:''}
+   ${it.gap?`<p><button class="btn quiet" data-act="gapExpress" data-q="${esc(it.q)}">去表达：补一段</button></p>`:''}</div>`).join('')+
+   `<p><button class="btn wide ghost" data-act="simReset">再模拟一次</button></p>`;
+ }
+ else if(S.phase==='review'){const r=S.review;
+  h+=`<div class="row" style="justify-content:space-between"><span class="chip">回顾重答</span><span class="timer" id="timer">0:00</span></div>
+  <div class="card hi">${glow('sim')}<p class="tgt" style="font-weight:600;margin:0">${tw(r.title,r.lang)}</p></div>
+  ${S.rev?`<div class="card fb"><div class="lbl" style="margin-top:0">还记得的</div>${list(S.rev.kept)}<div class="lbl">忘掉或变弱的</div>${list(S.rev.lost)}${S.rev.better?`<div class="lbl">比原来好的地方</div><p>${esc(S.rev.better)}</p>`:''}
+   <div class="lbl">合并后的新版本</div>${arr(S.rev.merged).map(p=>`<div class="para"><span class="tag">${esc(p.tag)}</span><p class="tgt" style="margin:0">${tw(p.text,r.lang)}</p><span></span></div>`).join('')}</div>
+   <div class="row"><button class="btn" data-act="revUpdate">用新版本更新段落</button><button class="btn ghost" data-act="simReset">保留原版</button></div>`
+  :`<textarea id="rvAns" class="ruled sm" placeholder="不看提示，直接回答"></textarea><div class="row" style="margin-top:6px">${mic('rvAns')}<span id="partial"></span></div>
+   <div class="row" style="margin-top:12px"><button class="btn" data-act="revCheck">对比原来的版本</button><button class="btn ghost" data-act="simReset">取消</button></div>`}`;
+ }
+ return h;
+}
+
+/* ================= PRACTICE ================= */
+const normW=s=>String(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/'/g,"' ").replace(/[.,;:!?«»"“”()\[\]—–]/g,' ').split(/\s+/).filter(w=>w&&w!=='-');
+function diff(target,said){
+ const T=String(target||'').split(/\s+/).filter(Boolean),flat=[],own=[];
+ T.forEach((w,i)=>normW(w).forEach(t=>{flat.push(t);own.push(i)}));
+ const S=normW(said),n=flat.length,m=S.length;
+ const Lc=Array.from({length:n+1},()=>new Uint16Array(m+1));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)Lc[i][j]=flat[i]===S[j]?Lc[i+1][j+1]+1:Math.max(Lc[i+1][j],Lc[i][j+1]);
+ const hit=new Array(n).fill(false);let i=0,j=0;
+ while(i<n&&j<m){if(flat[i]===S[j]){hit[i]=true;i++;j++}else if(Lc[i+1][j]>=Lc[i][j+1])i++;else j++}
+ const ok=T.map(()=>true),has=T.map(()=>false);flat.forEach((t,k)=>{has[own[k]]=true;if(!hit[k])ok[own[k]]=false});
+ let tot=0,good=0;T.forEach((w,k)=>{if(has[k]){tot++;if(ok[k])good++}});
+ return {score:tot?good/tot:0,html:T.map((w,k)=>has[k]&&!ok[k]?`<span class="miss">${esc(w)}</span>`:esc(w)).join(' ')};
+}
+function seeded(a,seed){a=a.slice();let x=(seed%233280)||7;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%100000;return h+1};
+function maskHtml(s,frac,seed){const T=String(s).split(/\s+/).filter(Boolean);const ord=seeded(T.map((w,i)=>i).filter(i=>normW(T[i]).length),seed);const hide=new Set(ord.slice(0,Math.ceil(ord.length*frac)));
+ return T.map((w,i)=>hide.has(i)?`<span class="hole" style="width:${(Math.max(2,w.length)*.6).toFixed(1)}em"></span>`:esc(w)).join(' ')}
+function clozeParts(text,answers,res){const pos=[];arr(answers).forEach(a=>{if(!a)return;const at=text.indexOf(a);if(at<0||pos.some(p=>at<p.e&&at+a.length>p.s))return;pos.push({s:at,e:at+a.length,a})});
+ pos.sort((x,y)=>x.s-y.s);let h='',c=0;
+ pos.forEach((p,k)=>{h+=esc(text.slice(c,p.s));
+  if(res)h+=res[k].ok?`<span class="gotit">${esc(p.a)}</span>`:`<span class="miss">${esc(res[k].v||'…')}</span> <span class="gotit">${esc(p.a)}</span>`;
+  else h+=`<input class="blank" data-b="${k}" aria-label="空 ${k+1}" style="width:${(Math.max(4,p.a.length)*.6+1).toFixed(1)}em" autocomplete="off" autocapitalize="off" spellcheck="false">`;c=p.e});
+ return {html:h+esc(text.slice(c)),ans:pos.map(p=>p.a)}}
+const longest=s=>normW(s).sort((a,b)=>b.length-a.length)[0]||'';
+
+function pPack(lang,paras){const L=LN[lang];return coach(lang,'B2')+`
+TASK: prepare a study pack for this speaking text. Paragraphs: ${JSON.stringify(paras.map(p=>({pid:p.id,tag:p.tag,text:p.text})))}
+Return {"sentences":[{"pid":"…","s":"one sentence copied EXACTLY from its paragraph","chunks":["1-2 key chunks or collocations copied EXACTLY from s, 2-5 words each, never a lone article"],"alt":"another natural ${L} way to say the same thing"}] (every sentence of every paragraph, in order),"paras":[{"pid":"…","links":["connectors or transition words copied EXACTLY from the paragraph"],"q":"a natural ${L} question whose answer is this paragraph's content","role":"its role in the structure, 2-4 ${L} words"}],"probe":["2 ${L} challenge questions about the whole text: an objection, or applying it to a new situation"]}`}
+async function ensurePack(t,x){
+ if(x.pack&&arr(x.pack.sentences).length)return x.pack;
+ const paras=t.paras.filter(p=>p.textId===x.id);if(!paras.length)throw new Error('这篇没有段落');
+ const pk=await ai(pPack(t.lang,paras));
+ const S=arr(pk.sentences).filter(s=>s&&s.s).map(s=>{const pid=paras.some(p=>p.id===s.pid)?s.pid:(paras.find(p=>p.text.includes(s.s))||paras[0]).id;const ch=arr(s.chunks).filter(c=>c&&s.s.includes(c));return {pid,s:String(s.s),chunks:ch.length?ch:[longest(s.s)].filter(w=>s.s.includes(w)),alt:s.alt||''}});
+ if(!S.length)paras.forEach(p=>String(p.text).split(/(?<=[.!?])\s+/).filter(Boolean).forEach(s=>S.push({pid:p.id,s,chunks:[longest(s)].filter(w=>s.includes(w)),alt:''})));
+ x.pack={sentences:S,paras:paras.map(p=>{const q=arr(pk.paras).find(z=>z.pid===p.id)||{};return {pid:p.id,links:arr(q.links).filter(c=>c&&p.text.includes(c)),q:q.q||'',role:q.role||''}}),probe:arr(pk.probe)};
+ x.prog=x.prog||{s:{},p:{},w:null};save();return x.pack}
+
+const prog=x=>x.prog||(x.prog={s:{},p:{},w:null});
+const learned=v=>!!(v&&v.stage>0);
+function textStats(x){if(!x.pack)return null;const g=prog(x),S=arr(x.pack.sentences),Pp=arr(x.pack.paras);return {s:S.filter((_,i)=>learned(g.s[i])).length,sn:S.length,p:Pp.filter(p=>learned(g.p[p.pid])).length,pn:Pp.length,w:learned(g.w)}}
+function dueUnits(t,x){if(!x.pack)return [];const g=prog(x),now=Date.now(),u=[];
+ arr(x.pack.sentences).forEach((s,i)=>{const v=g.s[i];if(learned(v)&&v.due<=now)u.push({type:'s',key:i,due:v.due,tid:t.id,xid:x.id})});
+ arr(x.pack.paras).forEach(p=>{const v=g.p[p.pid];if(learned(v)&&v.due<=now)u.push({type:'p',key:p.pid,due:v.due,tid:t.id,xid:x.id})});
+ if(learned(g.w)&&g.w.due<=now)u.push({type:'w',key:'w',due:g.w.due,tid:t.id,xid:x.id});return u}
+const topicDue=t=>arr(t.texts).reduce((n,x)=>n+dueUnits(t,x).length,0);
+const allDue=()=>DB.topics.flatMap(t=>arr(t.texts).flatMap(x=>dueUnits(t,x))).sort((a,b)=>a.due-b.due);
+function learnUnits(t,x){const g=prog(x),pk=x.pack,u=[],S=arr(pk.sentences);
+ for(const p of arr(pk.paras)){const idx=S.map((s,i)=>i).filter(i=>S[i].pid===p.pid&&!learned(g.s[i]));
+  idx.slice(0,6).forEach(i=>u.push({type:'s',key:i,tid:t.id,xid:x.id}));
+  if(idx.length<=6&&!learned(g.p[p.pid]))u.push({type:'p',key:p.pid,tid:t.id,xid:x.id});
+  if(u.length>=5)return u}
+ if(!learned(g.w))u.push({type:'w',key:'w',tid:t.id,xid:x.id});return u}
+const STEPS={s:{learn:['听','跟读','填词','遮盖'],review:['遮盖','换说法']},p:{learn:['听','跟读','填词','排序','问答'],review:['填词','问答']},w:{learn:['骨架复述','4-3-2','模拟提问'],review:['骨架复述']}};
+function uctx(u){const t=topic(u.tid),x=t&&arr(t.texts).find(z=>z.id===u.xid);if(!x||!x.pack)return null;const pk=x.pack,L=t.lang;
+ if(u.type==='s'){const s=pk.sentences[u.key];return s?{t,x,L,s,text:s.s,ans:s.chunks}:null}
+ if(u.type==='p'){const pp=pk.paras.find(z=>z.pid===u.key),para=t.paras.find(z=>z.id===u.key);if(!pp||!para)return null;const sents=pk.sentences.map((s,i)=>Object.assign({i},s)).filter(s=>s.pid===u.key);
+  return {t,x,L,pp,para,sents,text:para.text,ans:[...pp.links,...sents.map(s=>s.chunks[0]).filter(Boolean)]}}
+ const paras=t.paras.filter(p=>p.textId===x.id);return {t,x,L,paras,text:paras.map(p=>p.text).join(' ')}}
+function startSess(mode,units,tid,xid){P.sess={mode,units,ui:0,si:0,d:{},res:[],again:[],tid,xid}}
+function finishUnit(pass){const ss=P.sess,u=ss.units[ss.ui],c=uctx(u);
+ if(c){const g=prog(c.x),cur=(u.type==='w'?g.w:(u.type==='s'?g.s:g.p)[u.key])||{stage:0,due:0};let st=cur.stage||0;
+  st=pass?Math.min(st+1,5):(ss.mode==='review'?Math.max(1,st-1):0);
+  const nv={stage:st,due:pass?Date.now()+INT[st]*DAY:Date.now()};
+  if(u.type==='w')g.w=nv;else (u.type==='s'?g.s:g.p)[u.key]=nv;
+  const k=u.xid+':'+u.type+':'+u.key;if(!pass&&ss.mode==='review'&&!ss.again.includes(k)){ss.again.push(k);ss.units.push(u)}
+  save()}
+ ss.res.push(pass);ss.ui++;ss.si=0;ss.d={}}
+function suggest(u,mode,d){const v=x=>x==null?0:x;
+ if(u.type==='s')return mode==='learn'?v(d.shadow)>=.8&&v(d.cz)>=.99&&v(d.mask)>=.7:v(d.mask)>=.7&&(!d.alt||d.alt.ok);
+ if(u.type==='p')return mode==='learn'?v(d.shadow)>=.75&&v(d.cz)>=.8&&d.order===true&&(!d.qa||d.qa.ok):v(d.cz)>=.8&&(!d.qa||d.qa.ok);
+ return true}
+const pct=v=>v==null?'—':Math.round(v*100)+'%';
+const answerBox=(id,ph)=>`<textarea id="${id}" class="ruled sm" placeholder="${ph||'点麦克风说出来；手机上可以用键盘自带的语音输入'}"></textarea><div class="row" style="margin-top:6px">${mic(id)}<span id="partial"></span></div>`;
+
+function renderPractice(){
+ if(P.sess)return renderSess();
+ const t=P.topicId&&topic(P.topicId);
+ if(!t){const due=allDue().length;
+  return hero('practice','练习','Pratique','先练每一句，再连成段，最后说全文。熟的越来越少出现。')+
+  (due?`<button class="btn wide" data-act="reviewAll">今日复习 · ${due} 项</button>`:'')+
+  (DB.topics.length?DB.topics.map(t=>{const n=topicDue(t);return `<button class="card topic" data-act="openT" data-v="${t.id}"><span class="dots"><span style="background:var(--peri)"></span><span style="background:var(--yellow)"></span><span style="background:var(--plum)"></span></span><b>${esc(t.name)}</b><span class="chip ${n?'red':''} n">${n} 项待复习</span><span class="mute">${t.lang==='fr'?'Français':'English'}${t.kind==='interview'?' · 面试':''} · ${arr(t.texts).length} 篇正文 · ${arr(t.moves).length} 个手法</span><span></span></button>`}).join(''):'<div class="card mute">还没有主题。先去「表达」做一篇并保存。</div>')}
+ const L=t.lang;const tabs=[['paras','正文'],['moves','作者手法'],['dec','原文拆解'],['errors','错误规律']];if(t.kind==='interview')tabs.push(['co','公司信息']);
+ const n=topicDue(t);
+ let h=`<button class="btn ghost" data-act="backT" style="min-height:40px;padding:6px 14px">← 全部主题</button><h2>${esc(t.name)}</h2>
+ ${n?`<button class="btn wide" data-act="reviewTopic">复习这个主题 · ${n} 项</button>`:''}
+ <div class="tabs">${tabs.map(([k,l])=>`<button class="${P.tab===k?'on':''}" data-act="ptab" data-v="${k}">${l}</button>`).join('')}</div>`;
+ if(P.tab==='paras')h+=arr(t.texts).map(x=>{const st=textStats(x);return `<div class="card"><b class="tgt">${tw(x.title,L)}</b><p class="mute">${new Date(x.date).toLocaleDateString('zh-CN')}</p>
+  ${st?`<div class="prog"><span>句子 <b class="n">${st.s}/${st.sn}</b></span><span>段落 <b class="n">${st.p}/${st.pn}</b></span><span>全文 <b>${st.w?'✓':'—'}</b></span></div>`:'<p class="mute">第一次练习时会先把正文拆成句子。</p>'}
+  <details><summary class="mute">看正文</summary>${arr(t.paras).filter(p=>p.textId===x.id).map(p=>`<div class="para"><span class="tag">${esc(p.tag)}</span><p class="tgt" style="margin:0">${tw(p.text,L)}</p>${say(p.text,L)}</div>`).join('')}</details>
+  <p style="margin-top:10px"><button class="btn" data-act="learnText" data-x="${x.id}">${st&&st.s===st.sn&&st.p===st.pn&&st.w?'再练一遍这篇':'继续练这篇'}</button></p></div>`}).join('')||'<p class="mute">还没有正文。</p>';
+ if(P.tab==='moves')h+=arr(t.moves).map(m=>`<div class="card"><b>${esc(m.name)}</b><p class="tgt"><i>${tw(m.quote,L)}</i></p><p class="mute">${esc(m.why)}</p></div>`).join('')||'<p class="mute">还没有收藏的手法。拆解原文时点 ☆ 收藏。</p>';
+ if(P.tab==='dec')h+=arr(t.texts).filter(x=>x.dec).map(x=>`<div class="card"><b>${tw(x.title,L)}</b>${arr(x.dec.parts).map((p,i)=>`<div class="para"><span class="tag">${i+1}</span><div><span class="chip">${esc(p.role)}</span><p class="tgt" style="margin:4px 0 0">${tw(p.sum,L)}</p></div><span></span></div>`).join('')}</div>`).join('')||'<p class="mute">这个主题还没有拆解过的原文。</p>';
+ if(P.tab==='errors')h+=arr(t.errors).length?`<div class="card"><table><tr><th>规律</th><th>例子</th></tr>${arr(t.errors).map(e=>`<tr><td>${esc(e.rule)}</td><td>${esc(e.wrong)} → <b>${tw(e.right,L)}</b></td></tr>`).join('')}</table></div>`:'<p class="mute">还没有记录到错误规律。</p>';
+ if(P.tab==='co')h+=`<textarea id="coEdit" class="ruled sm" placeholder="粘贴公司和岗位信息">${esc(t.company)}</textarea><p><button class="btn quiet" data-act="coSave">保存</button></p>`;
+ return h;
+}
+function renderSess(){
+ const ss=P.sess;
+ if(ss.ui>=ss.units.length){const ok=ss.res.filter(Boolean).length;
+  return `<h2>这一组完成</h2><div class="card"><div class="row" style="gap:32px"><div><div class="big n">${ok}</div><div class="mute">过关</div></div><div><div class="big n" style="color:var(--warn)">${ss.res.length-ok}</div><div class="mute">还要再练</div></div></div></div>
+  <div class="row">${ss.mode==='learn'?`<button class="btn" data-act="learnText" data-x="${ss.xid}" data-t="${ss.tid}">继续练这篇</button>`:''}<button class="btn ghost" data-act="endSess">回到主题</button></div>`}
+ const u=ss.units[ss.ui],c=uctx(u);if(!c){ss.ui++;return renderSess()}
+ const steps=STEPS[u.type][ss.mode],d=ss.d,L=c.L,seed=hash(u.xid+u.key);
+ const kind=u.type==='s'?'句子':u.type==='p'?'段落 · '+esc(c.para.tag)+(c.pp.role?' · '+esc(c.pp.role):''):'全文';
+ let h=`<div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="endSess" style="min-height:40px;padding:6px 14px">退出</button><span class="mute n">${ss.mode==='review'?'复习':'学习'} · ${ss.ui+1} / ${ss.units.length}</span></div>
+ <div class="bar"><div style="width:${Math.max(2,Math.round(ss.ui/ss.units.length*100))}%"></div></div>
+ <div class="row" style="justify-content:space-between"><span class="chip">${kind}</span></div>
+ ${trackHtml(steps.concat('结果'),ss.si)}`;
+ const next=(label,dis)=>`<p style="margin-top:14px"><button class="btn wide ${dis?'ghost':''}" data-act="snext">${label||'下一步'}</button></p>`;
+ if(ss.si>=steps.length){const sug=suggest(u,ss.mode,d);const m=[];
+  if(d.shadow!=null)m.push(['跟读',pct(d.shadow)]);if(d.cz!=null)m.push(['填词',pct(d.cz)]);if(d.mask!=null)m.push(['遮盖复述',pct(d.mask)]);if(d.order!=null)m.push(['排序',d.order?'✓':'✗']);if(d.qa)m.push(['问答',d.qa.ok?'✓':'✗']);if(d.alt)m.push(['换说法',d.alt.ok?'✓':'✗']);if(d.r432)m.push(['4-3-2',d.r432.length+' 遍']);
+  h+=`<div class="card"><p class="tgt">${tw(c.text,L)}</p>${m.length?`<table>${m.map(([a,b])=>`<tr><td>${a}</td><td class="n" style="text-align:right">${b}</td></tr>`).join('')}</table>`:''}
+  <p style="margin-top:10px">${sug?'<span class="chip ok">建议过关</span>':'<span class="chip red">建议再练一次</span>'}</p></div>
+  <div class="row"><button class="btn" data-act="uPass">过关，下一个</button><button class="btn ghost" data-act="uFail">没过关，下一个</button><button class="btn ghost" data-act="uRetry">再练一次</button></div>`;
+  return h}
+ const step=steps[ss.si];
+ if(step==='听'){
+  h+=`<div class="card hi">${glow('practice')}<p class="tgt" style="font-size:20px">${tw(c.text,L)}</p><div class="row">${say(c.text,L)}${say(c.text,L,true)}</div></div><p class="mute">听两遍：一遍正常速度，一遍慢速。长按不认识的词看释义。</p>`+next();
+ }
+ else if(step==='跟读'){
+  h+=`<div class="card"><p class="tgt" style="font-size:19px">${d.shHtml||tw(c.text,L)}</p><div class="row">${say(c.text,L)}${say(c.text,L,true)}</div></div><p class="mute">听一遍，然后跟着说。说漏或说错的词会标出来。</p>`+answerBox('sp')+
+  `<p><button class="btn quiet" data-act="shCheck">对比</button>${d.shadow!=null?` <span class="chip ${d.shadow>=.8?'ok':'red'} n">${pct(d.shadow)}</span>`:''}</p>`+next(d.shadow==null?'跳过':'下一步',d.shadow==null);
+ }
+ else if(step==='填词'){const cp=clozeParts(c.text,c.ans,d.czRes);
+  h+=`<div class="card"><p class="tgt" style="font-size:19px;line-height:2">${cp.html}</p><div class="row">${say(c.text,L)}</div></div><p class="mute">${u.type==='p'?'填入连接词和每句的关键词块。':'填入关键词块。'}可以先听一遍。</p>`;
+  h+=d.czRes?`<p><span class="chip ${d.cz>=.99?'ok':'red'} n">${pct(d.cz)}</span></p>`+next():`<p><button class="btn quiet" data-act="czCheck">检查</button></p>`+next('跳过',true);
+ }
+ else if(step==='遮盖'){const lv=ss.mode==='review'?[1]:[.35,.7,1];const mi=Math.min(d.mi||0,lv.length-1);
+  h+=`<div class="card"><p class="mute" style="margin:0 0 6px">第 ${mi+1} / ${lv.length} 轮 · 遮住 ${Math.round(lv[mi]*100)}%</p><p class="tgt" style="font-size:19px;line-height:1.9">${d.mkHtml||(d.mkShow?tw(c.text,L):maskHtml(c.text,lv[mi],seed))}</p></div>
+  <p class="mute">说出完整的句子，被遮住的部分自己补上。</p>`+answerBox('mk')+
+  `<div class="row" style="margin-top:8px">${d.mkHtml?(mi<lv.length-1?`<button class="btn quiet" data-act="mkNext">下一轮：遮住更多</button>`:''):`<button class="btn quiet" data-act="mkCheck">说完了，对比</button><button class="btn ghost" data-act="mkShow">看原文</button>`}${d.mkScore!=null?`<span class="chip ${d.mkScore>=.7?'ok':'red'} n">${pct(d.mkScore)}</span>`:''}</div>`+next(d.mask==null?'跳过':'下一步',d.mask==null);
+ }
+ else if(step==='换说法'){
+  h+=`<div class="card"><p class="tgt" style="font-size:19px">${tw(c.text,L)}</p></div><p class="mute">意思不变，换一种说法说出来。</p>`+answerBox('alt')+
+  (d.alt?`<div class="card fb">${d.alt.ok?'<span class="chip ok">可以</span>':'<span class="chip red">可以更自然</span>'}<p class="tgt">${tw(d.alt.better,L)}</p><p class="mute">${esc(d.alt.note)}</p>${c.s.alt?`<div class="lbl">另一种说法</div><p class="tgt">${tw(c.s.alt,L)}</p>`:''}</div>`+next()
+  :`<p><button class="btn quiet" data-act="altCheck">AI 检查</button></p>`+next('跳过',true));
+ }
+ else if(step==='排序'){const N=c.sents.length;if(!d.pool){d.pool=seeded(c.sents.map((s,k)=>k),seed);if(N>1&&d.pool.every((v,k)=>v===k))d.pool.reverse();d.built=[]}
+  h+=`<p class="mute">把句子排回原来的顺序。</p><div class="built" style="flex-direction:column">${d.built.map((k,n)=>`<button class="tok" style="text-align:left" data-act="ordUn" data-n="${n}">${esc(c.sents[k].s)}</button>`).join('')}</div>
+  ${d.pool.filter(k=>!d.built.includes(k)).map(k=>`<button class="opt" data-act="ordTok" data-k="${k}">${esc(c.sents[k].s)}</button>`).join('')}`;
+  h+=d.order==null?`<p><button class="btn quiet" data-act="ordCheck" ${d.built.length===N?'':'disabled'}>检查</button></p>`+next('跳过',true)
+  :`<p>${d.order?'<span class="chip ok">顺序对了</span>':'<span class="chip red">顺序不对</span>'}</p><div class="card">${c.sents.map(s=>`<p class="tgt">${tw(s.s,L)}</p>`).join('')}</div>`+next();
+ }
+ else if(step==='问答'){const q=c.pp.q||(L==='fr'?'Peux-tu expliquer cette idée avec tes propres mots ?':'Can you explain this idea in your own words?');
+  h+=`<div class="card hi">${glow('practice')}<div class="row" style="flex-wrap:nowrap;align-items:flex-start;justify-content:space-between"><p class="tgt" style="font-weight:600;margin:0">${tw(q,L)}</p>${say(q,L)}</div></div><p class="mute">用自己的话回答，用上这段的内容。</p>`+answerBox('qa')+
+  (d.qa?`<div class="card fb">${d.qa.ok?'<span class="chip ok">讲清楚了</span>':'<span class="chip red">还缺一点</span>'}<p>${esc(d.qa.got)}</p><p class="mute">${esc(d.qa.miss)}</p><div class="lbl">更好的说法</div><p class="tgt">${tw(d.qa.better,L)}</p></div>`+next()
+  :`<p><button class="btn quiet" data-act="qaCheck">AI 检查</button></p>`+next('跳过',true));
+ }
+ else if(step==='骨架复述'){
+  h+=`<div class="card">${arr(c.x.skeleton).map(s=>`<p><span class="tag">${esc(s.tag)}</span> ${tw(s.keys,L)}</p>`).join('')||c.paras.map(p=>`<span class="chip red">${esc(p.tag)}</span>`).join(' ')}</div><p class="mute">看着骨架，把全文说出来。不用逐字一样。</p>`+answerBox('rt2')+
+  (d.rt?`<div class="card fb"><div class="lbl" style="margin-top:0">讲到的</div>${list(d.rt.got)}<div class="lbl">漏掉或说错的</div>${list(d.rt.miss)}<p><b>${esc(d.rt.tip)}</b></p></div>
+   <details class="card"><summary>看正文</summary>${c.paras.map(p=>`<div class="para"><span class="tag">${esc(p.tag)}</span><p class="tgt" style="margin:0">${tw(p.text,L)}</p>${say(p.text,L)}</div>`).join('')}</details>`+next()
+  :`<p><button class="btn quiet" data-act="rtCheck">和正文对比</button></p>`+next('跳过',true));
+ }
+ else if(step==='4-3-2'){const T=c.x.dur||60,tg=[T,Math.round(T*.75),Math.round(T*.5)],r=d.r432||[],k=r.length;
+  h+=`<p class="mute">同一篇连说三遍，时间一遍比一遍短。越说越顺，逼自己用更简洁的说法。</p>
+  ${r.length?`<div class="card"><table><tr><th>遍</th><th>目标</th><th>用时</th><th>词数</th></tr>${r.map((x,i)=>`<tr><td>${i+1}</td><td class="n">${tg[i]} 秒</td><td class="n" style="${x.used>tg[i]?'color:var(--warn)':''}">${x.used} 秒</td><td class="n">${x.words}</td></tr>`).join('')}</table></div>`:''}`;
+  if(k<3){h+=`<div class="card hi">${glow('practice')}<div class="row" style="justify-content:space-between"><b>第 ${k+1} 遍 · 目标 ${tg[k]} 秒</b>${d.t0?`<span class="timer" id="ptimer" data-lim="${tg[k]}">0:00</span>`:''}</div></div>`;
+   h+=d.t0?answerBox('f')+`<p><button class="btn" data-act="f432done">说完了</button></p>`:`<p><button class="btn" data-act="f432start">开始第 ${k+1} 遍</button></p>`;
+   h+=next('跳过',true)}
+  else h+=next();
+ }
+ else if(step==='模拟提问'){const q=arr(c.x.pack.probe)[seed%Math.max(1,arr(c.x.pack.probe).length)]||(L==='fr'?'Et si quelqu’un n’était pas d’accord avec toi ?':'What if someone disagreed with you?');
+  h+=`<div class="card hi">${glow('sim')}<div class="row" style="flex-wrap:nowrap;align-items:flex-start;justify-content:space-between"><p class="tgt" style="font-weight:600;margin:0">${tw(q,L)}</p>${say(q,L)}</div></div><p class="mute">用这篇的内容回应，不是背诵，是活用。</p>`+answerBox('pr')+
+  (d.pr?`<div class="card fb">${d.pr.ok?'<span class="chip ok">回应得好</span>':'<span class="chip red">可以更好</span>'}<p class="mute">${esc(d.pr.note)}</p><div class="lbl">更好的说法</div><p class="tgt">${tw(d.pr.better,L)}</p></div>`+next()
+  :`<p><button class="btn quiet" data-act="prCheck" data-q="${esc(q)}">AI 检查</button></p>`+next('跳过',true));
+ }
+ return h;
+}
+
+/* ================= SETTINGS ================= */
+let testMsg='';
+function renderSettings(){const pr=PRESETS[AIC.p]||PRESETS.custom;
+ const sr=!!(window.SpeechRecognition||window.webkitSpeechRecognition),ss='speechSynthesis' in window;
+ return `<button class="btn ghost" data-act="closeSet" style="min-height:40px;padding:6px 14px">← 返回</button><h2>设置</h2>
+ <div class="card"><h3 style="margin-top:0">AI 服务</h3><p class="mute">每个人填自己的 API Key。Key 只存在这台设备的浏览器里，不会上传到别处。</p>
+ <div class="lbl">服务商</div>${seg('aip',Object.keys(PRESETS).map(k=>[k,PRESETS[k].name]),AIC.p)}
+ ${pr.key?`<p class="mute" style="margin-top:8px">申请 API Key：<a href="${pr.key}" target="_blank" rel="noopener">${pr.key}</a></p>`:''}
+ <div class="lbl">接口地址（Base URL）</div><input type="text" id="aiBase" value="${esc(AIC.base)}" autocomplete="off">
+ <div class="lbl">模型名称</div><input type="text" id="aiModel" value="${esc(AIC.model)}" autocomplete="off" list="models"><datalist id="models"><option value="glm-4-flash"><option value="glm-4.5-flash"><option value="glm-4.7-flash"><option value="deepseek-chat"></datalist>
+ <div class="lbl">API Key</div><input type="password" id="aiKey" value="${esc(AIC.key)}" autocomplete="off" style="width:100%;border:1px solid var(--edge2);border-radius:14px;padding:11px 14px;background:var(--solid);font-size:16px">
+ <div class="lbl">中转地址（可选）</div><input type="text" id="aiProxy" value="${esc(AIC.proxy)}" placeholder="网页直接调用被拦截时才需要，见 README" autocomplete="off">
+ <div class="row" style="margin-top:14px"><button class="btn" data-act="saveAI">保存</button><button class="btn ghost" data-act="testAI">测试连接</button></div>${testMsg?`<p style="margin-top:8px">${esc(testMsg)}</p>`:''}</div>
+ <div class="card"><h3 style="margin-top:0">语音</h3><p>朗读：${ss?'<span class="chip ok">可用</span>':'<span class="chip red">这个浏览器不支持</span>'}</p><p>语音输入按钮：${sr?'<span class="chip ok">可用</span>':'<span class="chip red">不支持，请用键盘自带的语音输入</span>'}</p><p class="mute">朗读用的是系统自带的法语和英语声音，不同手机听起来不一样。</p></div>
+ <div class="card"><h3 style="margin-top:0">数据</h3><p class="mute">所有主题和练习进度都存在这台设备的浏览器里。换设备或清理浏览器之前，先导出备份。</p>
+ <div class="row"><button class="btn quiet" data-act="exportData">导出备份</button><label class="btn quiet" style="display:inline-flex;align-items:center">导入备份<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>${dlUrl?`<p style="margin-top:8px"><a href="${dlUrl}" download="oral-carnet-backup.json">点这里下载备份文件</a></p>`:''}</div>`}
+let dlUrl='';
+/* ================= RENDER ================= */
+let timerIv=null,prevTab='express';
+function alertMsg(m){testMsg=m;render()}
+function render(){
+ sayList=[];
+ document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ let h=errHtml();
+ if(busy)h+=busyHtml();
+ else h+=tab==='settings'?renderSettings():tab==='express'?renderExpress():tab==='sim'?renderSim():renderPractice();
+ view.innerHTML=h;paintSync();
+ clearInterval(timerIv);
+ {const pe=$('#ptimer');if(pe&&P.sess&&P.sess.d.t0){const lim=+pe.dataset.lim,t0=P.sess.d.t0;const tick=()=>{const e=$('#ptimer');if(!e)return;const left=lim-Math.floor((Date.now()-t0)/1000);e.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');e.classList.toggle('over',left<0)};tick();timerIv=setInterval(tick,500)}}
+ if(!busy&&(S.phase==='run'||(S.phase==='review'&&!S.rev))&&tab==='sim'){const tick=()=>{const e=$('#timer');if(!e)return;const s=Math.floor((Date.now()-S.start)/1000),lim=S.phase==='run'?S.secs:120,left=lim-s;e.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');e.classList.toggle('over',left<0)};tick();timerIv=setInterval(tick,500)}
+}
+function readInputs(){const v=id=>{const e=document.getElementById(id);return e?e.value:null};
+ if(v('aiKey')!=null){AIC.base=v('aiBase').trim();AIC.model=v('aiModel').trim();AIC.key=v('aiKey').trim();AIC.proxy=v('aiProxy').trim()}
+ if(v('mat')!=null)X.material=v('mat');if(v('newName')!=null)X.newName=v('newName');if(v('sName')!=null)S.newName=v('sName');if(v('sCo')!=null)S.company=v('sCo');
+ if(v('ans')!=null&&X.qa.length)X.qa[X.qa.length-1].answer=v('ans');}
+
+/* ---------- events ---------- */
+document.getElementById('gear').addEventListener('click',()=>{readInputs();if(tab!=='settings')prevTab=tab;tab='settings';errMsg='';render();window.scrollTo(0,0)});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;readInputs();tab=b.dataset.tab;errMsg='';render();window.scrollTo(0,0)});
+view.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+ const a=b.dataset.act,v=b.dataset.v;
+ if(a==='mic'){if(!cap.dict)return;const id=b.dataset.id;
+  if(listening&&micTarget===id){cap.dict.stop().catch(()=>{});return}
+  micTarget=id;cap.dict.start().catch(err=>{if(err&&err.code==='not_granted'){cap.dict=null;render()}});return}
+ if(a==='say'){const s=sayList[+b.dataset.i];if(s&&cap.tts)cap.tts.speak(s.t,{language:s.l,rate:s.r||1}).catch(()=>{});return}
+ readInputs();errMsg='';
+ const top=()=>window.scrollTo(0,0);
+ switch(a){
+ case 'seg':{const n=b.dataset.name;
+  if(n==='aip'){AIC.p=v;const pr=PRESETS[v];if(pr.base){AIC.base=pr.base;AIC.model=pr.model}testMsg=''}if(n==='xlang')X.lang=v;if(n==='xdur')X.dur=+v;if(n==='xlevel')X.level=v;if(n==='scene')X.scene=v;if(n==='struct')X.structName=v;if(n==='rmode'){X.rmode=+v;X.rcheck=null}
+  if(n==='stype'){S.type=v;S.topicId='new'}if(n==='slang')S.lang=v;if(n==='secs')S.secs=+v;if(n==='fu')S.fu=+v;if(n==='count')S.count=+v;
+  if(n==='stype'||n==='ssel'){} break}
+ case 'analyze':if(!X.material.trim()){errMsg='先放入一些素材或一个问题';break}
+  run('正在读你的素材…',async()=>{const an=await ai(pAnalyze());X.an=an;X.scene=an.scene||'口语';
+   const ex=DB.topics.find(t=>t.name===(an.topic&&an.topic.existing));X.topicSel=ex?ex.id:'new';X.newName=(an.topic&&an.topic.suggest)||'';
+   X.structName=STRUCTS[an.structure&&an.structure.name]?an.structure.name:'PREP';X.structMode='generic';X.star=[];X.step=1;top()});return;
+ case 'tsel':X.topicSel=v;break;
+ case 'xback':X.step=X.step===3&&!X.an.dec?1:X.step-1;top();break;
+ case 'toDec':X.step=X.an.dec?2:3;top();break;
+ case 'go3':X.step=3;top();break;
+ case 'star':{const i=+b.dataset.i;X.star=X.star.includes(i)?X.star.filter(x=>x!==i):[...X.star,i];break}
+ case 'smode':X.structMode=v;break;
+ case 'startQA':X.steps=X.structMode==='author'&&X.an.dec?arr(X.an.dec.steps).map(s=>({tag:s.tag,label:s.label})):toSteps(X.structName);if(!X.steps.length)X.steps=toSteps('PREP');
+  X.qa=[];run('正在准备第一个问题…',async()=>{const q=await ai(pFirst());X.qa=[{q:q.q,hint:q.hint,starter:q.starter,tip:q.tip,answer:''}];X.step=4;top()});return;
+ case 'answer':{const q=X.qa[X.qa.length-1];if(!String(q.answer||'').trim()){errMsg='先回答一下（说或者写都可以）';break}
+  if(listening)cap.dict&&cap.dict.stop().catch(()=>{});
+  run('正在看你的回答…',async()=>{q.fb=await ai(pFeed(X.qa.length-1,q.answer))});return}
+ case 'redo':X.qa[X.qa.length-1].fb=null;break;
+ case 'nextQ':{const n=X.qa[X.qa.length-1].fb.next;X.qa.push({q:n.q,hint:n.hint,starter:n.starter,tip:n.tip,answer:''});top();break}
+ case 'final':run('正在整理完整正文…',async()=>{X.fin=await ai(pFinal());X.sel=arr(X.fin.paras).map((p,i)=>i);X.step=5;top()});return;
+ case 'go6':X.step=6;X.rmode=0;X.rcheck=null;top();break;
+ case 'rnext':X.rmode=Math.min(3,X.rmode+1);break;
+ case 'rcheck':{const att=(document.getElementById('rt')||{}).value||'';if(!att.trim()){errMsg='先说一遍或写一遍';break}run('正在对比…',async()=>{X.rcheck=await ai(pRetell(att),'quick')});return}
+ case 'go7':X.step=7;top();break;
+ case 'psel':{const i=+b.dataset.i;X.sel=X.sel.includes(i)?X.sel.filter(x=>x!==i):[...X.sel,i].sort();break}
+ case 'saveX':run('正在保存并生成练习题…',async()=>{
+   let t=X.topicSel==='new'?null:topic(X.topicSel);
+   const textId=nid();
+   const paras=X.sel.map(i=>X.fin.paras[i]).filter(Boolean).map(p=>({id:nid(),textId,tag:p.tag,text:p.text}));
+   const moves=X.an.dec?X.star.map(i=>X.an.dec.moves[i]).filter(Boolean):[];
+   const errs=[];X.qa.forEach(q=>q.fb&&arr(q.fb.lang).forEach(r=>{if(r&&r.rule&&!errs.some(e=>e.rule===r.rule))errs.push({rule:r.rule,wrong:r.wrong,right:r.right})}));
+   if(!t)t=mkTopic(X.newName||(X.an.topic&&X.an.topic.suggest),X.lang,X.scene==='面试'?'interview':'general');
+   else if(X.scene==='面试')t.kind='interview';
+   const rec={id:textId,title:X.fin.title,date:Date.now(),dur:X.dur,struct:X.structMode==='author'?'作者结构':X.structName,material:X.material.slice(0,4000),dec:X.an.dec||null,skeleton:arr(X.fin.skeleton)};
+   t.texts.push(rec);t.paras.push(...paras);
+   moves.forEach(m=>{if(!t.moves.some(x=>x.quote===m.quote))t.moves.push(m)});
+   errs.forEach(e=>{if(!t.errors.some(x=>x.rule===e.rule))t.errors.push(e)});t.errors=t.errors.slice(-40);save();
+   let items=0;try{const pk=await ensurePack(t,rec);items=pk.sentences.length}catch(e){}
+   X.done={p:paras.length,m:moves.length,i:items,t:t.id};X.step=8;top()});return;
+ case 'newX':X=newX();top();break;
+ case 'toPractice':tab='practice';P.topicId=v;P.tab='paras';P.sess=null;top();break;
+ /* sim */
+ case 'ssel':S.topicId=v;{const t=topic(v);if(t){S.company=t.company||'';S.lang=t.lang}}break;
+ case 'simStart':{let t=S.topicId==='new'?null:topic(S.topicId);
+  if(!t){if(!S.newName.trim()){errMsg='给这个主题起个名字';break}t=mkTopic(S.newName.trim(),S.lang,S.type==='面试'?'interview':'general');S.topicId=t.id}
+  t.company=S.company;save();S.log=[];S.report=null;
+  run('面试官正在准备问题…',async()=>{const q=await ai(pSimQ(t));S.cur={q:q.q,f:false};S.fuLeft=S.fu;S.phase='run';S.start=Date.now();top()});return}
+ case 'simAnswer':{const ans=(document.getElementById('sAns')||{}).value||'';if(!ans.trim()){errMsg='先回答一下';break}
+  if(listening)cap.dict&&cap.dict.stop().catch(()=>{});
+  const t=topic(S.topicId);S.log.push({q:S.cur.q,a:ans,f:S.cur.f,sec:Math.round((Date.now()-S.start)/1000)});
+  run('…',async()=>{let fol='';if(S.fuLeft>0){const r=await ai(pFollow(S.cur.q,ans),'quick');fol=r&&r.follow}
+   if(fol){S.fuLeft--;S.cur={q:fol,f:true}}
+   else if(S.log.filter(l=>!l.f).length>=S.count){S.report=await ai(pReport(t));S.phase='report'}
+   else{const q=await ai(pSimQ(t));S.cur={q:q.q,f:false};S.fuLeft=S.fu}
+   S.start=Date.now();top()});return}
+ case 'simEnd':if(!S.log.length){S.phase='setup';break}run('正在写报告…',async()=>{S.report=await ai(pReport(topic(S.topicId)));S.phase='report';top()});return;
+ case 'simReset':S.phase='setup';S.review=null;S.rev=null;top();break;
+ case 'gapExpress':X=newX();X.material=b.dataset.q||'';X.lang=S.lang;tab='express';top();break;
+ case 'revPick':{const t=topic(b.dataset.t),x=t&&t.texts.find(z=>z.id===b.dataset.x);if(!x)break;
+  S.review={tid:t.id,xid:x.id,title:x.title,lang:t.lang,paras:t.paras.filter(p=>p.textId===x.id).map(p=>({tag:p.tag,text:p.text}))};S.rev=null;S.phase='review';S.start=Date.now();top();break}
+ case 'revCheck':{const ans=(document.getElementById('rvAns')||{}).value||'';if(!ans.trim()){errMsg='先回答一下';break}
+  run('正在和原来的版本对比…',async()=>{S.rev=await ai(pReview(S.review,ans))});return}
+ case 'revUpdate':{const r=S.review,t=topic(r.tid);if(t&&arr(S.rev.merged).length){const old=t.paras.filter(p=>p.textId===r.xid);
+   t.paras=t.paras.filter(p=>p.textId!==r.xid);arr(S.rev.merged).forEach((m,k)=>t.paras.push({id:old[k]?old[k].id:nid(),textId:r.xid,tag:m.tag,text:m.text}));
+   const x=t.texts.find(z=>z.id===r.xid);if(x)x.date=Date.now();save()}
+  S.phase='setup';S.review=null;S.rev=null;top();break}
+ case 'aip':break;
+ case 'closeSet':tab=prevTab||'express';top();break;
+ case 'saveAI':case 'testAI':{const g=id=>(document.getElementById(id)||{}).value||'';AIC.base=g('aiBase').trim();AIC.model=g('aiModel').trim();AIC.key=g('aiKey').trim();AIC.proxy=g('aiProxy').trim();
+  try{localStorage.setItem('oral.ai',JSON.stringify(AIC))}catch(e){}testMsg='已保存';
+  if(a==='testAI'){busy='正在测试连接…';render();callAPI('Reply with the JSON object {"ok":true}.',true).catch(e=>e.status===400?callAPI('Reply with the JSON object {"ok":true}.',false):Promise.reject(e)).then(r=>{testMsg=r&&r.ok?'连接成功 ✓':'连上了，但返回内容不对，换个模型试试'}).catch(e=>{testMsg='失败：'+(e.message||e)}).finally(()=>{busy=null;render()});return}
+  break}
+ case 'exportData':{try{if(dlUrl)URL.revokeObjectURL(dlUrl);dlUrl=URL.createObjectURL(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}));const l=document.createElement('a');l.href=dlUrl;l.download='oral-carnet-backup.json';document.body.appendChild(l);l.click();l.remove()}catch(e){errMsg='导出失败'}break}
+ /* practice */
+ case 'openT':P.topicId=v;P.tab='paras';P.sess=null;top();break;
+ case 'backT':P.topicId=null;top();break;
+ case 'ptab':P.tab=v;break;
+ case 'coSave':{const t=topic(P.topicId);if(t){t.company=(document.getElementById('coEdit')||{}).value||'';save()}break}
+ case 'learnText':{const t=topic(b.dataset.t||P.topicId),x=t&&arr(t.texts).find(z=>z.id===b.dataset.x);if(!x)break;
+  run(x.pack?'正在准备…':'正在把正文拆成句子…',async()=>{await ensurePack(t,x);let u=learnUnits(t,x),mode='learn';
+   if(!u.length){mode='review';const g=prog(x);u=[...arr(x.pack.paras).map(p=>({type:'p',key:p.pid,tid:t.id,xid:x.id})),{type:'w',key:'w',tid:t.id,xid:x.id}]}
+   startSess(mode,u,t.id,x.id);top()});return}
+ case 'reviewAll':{const u=allDue().slice(0,10);if(u.length){startSess('review',u);top()}break}
+ case 'reviewTopic':{const t=topic(P.topicId);const u=arr(t.texts).flatMap(x=>dueUnits(t,x)).sort((a,b)=>a.due-b.due).slice(0,10);if(u.length){startSess('review',u,t.id);top()}break}
+ case 'endSess':P.sess=null;top();break;
+ case 'snext':P.sess.si++;delete P.sess.d.t0;top();break;
+ case 'uPass':finishUnit(true);top();break;
+ case 'uFail':finishUnit(false);top();break;
+ case 'uRetry':P.sess.si=0;P.sess.d={};top();break;
+ case 'shCheck':{const ss=P.sess,c=uctx(ss.units[ss.ui]),val=(document.getElementById('sp')||{}).value||'';if(!val.trim()){errMsg='先跟读一遍';break}const r=diff(c.text,val);ss.d.shadow=r.score;ss.d.shHtml=r.html;break}
+ case 'czCheck':{const ss=P.sess,c=uctx(ss.units[ss.ui]),cp=clozeParts(c.text,c.ans);const res=cp.ans.map((a,k)=>{const el=document.querySelector('.blank[data-b="'+k+'"]');const val=el?el.value:'';return {v:val,ok:normW(val).join(' ')===normW(a).join(' ')}});ss.d.czRes=res;ss.d.cz=res.length?res.filter(r=>r.ok).length/res.length:1;break}
+ case 'mkCheck':{const ss=P.sess,c=uctx(ss.units[ss.ui]),val=(document.getElementById('mk')||{}).value||'';if(!val.trim()){errMsg='先说一遍';break}const r=diff(c.text,val);ss.d.mkHtml=r.html;ss.d.mkScore=r.score;const lv=ss.mode==='review'?1:3;if((ss.d.mi||0)>=lv-1)ss.d.mask=r.score;break}
+ case 'mkNext':{const d=P.sess.d;d.mi=(d.mi||0)+1;d.mkHtml=null;d.mkScore=null;d.mkShow=false;break}
+ case 'mkShow':P.sess.d.mkShow=!P.sess.d.mkShow;break;
+ case 'ordTok':{const d=P.sess.d;if(d.order==null)d.built.push(+b.dataset.k);break}
+ case 'ordUn':{const d=P.sess.d;if(d.order==null)d.built.splice(+b.dataset.n,1);break}
+ case 'ordCheck':{const d=P.sess.d;d.order=d.built.every((k,i)=>k===i);break}
+ case 'altCheck':case 'qaCheck':case 'rtCheck':case 'prCheck':{const ss=P.sess,u=ss.units[ss.ui],c=uctx(u),L=LN[c.L];
+  const id={altCheck:'alt',qaCheck:'qa',rtCheck:'rt2',prCheck:'pr'}[a];const val=(document.getElementById(id)||{}).value||'';if(!val.trim()){errMsg='先说一遍或写一遍';break}
+  const pr=a==='altCheck'?`Original sentence: "${c.text}"\nHer rephrasing: """${val}"""\nDoes it keep the meaning and sound natural? Return {"ok":true|false,"note":"一句中文","better":"natural ${L} version of HER rephrasing"}`
+   :a==='qaCheck'?`Question: "${c.pp.q}"\nReference paragraph: "${c.text}"\nHer answer: """${val}"""\nReturn {"ok":true|false (she conveys the main content),"got":"一句中文：讲到了什么","miss":"一句中文：缺了什么","better":"improved ${L} version of HER answer"}`
+   :a==='rtCheck'?`Reference text: "${c.text}"\nHer retelling (judge ideas, structure and key chunks, not word for word): """${val}"""\nReturn {"got":["中文短句"],"miss":["中文短句"],"tip":"一句中文建议"}`
+   :`Question: "${b.dataset.q}"\nHer prepared text: "${c.text}"\nHer answer: """${val}"""\nReturn {"ok":true|false,"note":"一句中文","better":"improved ${L} answer using her text"}`;
+  const key={altCheck:'alt',qaCheck:'qa',rtCheck:'rt',prCheck:'pr'}[a];
+  run('AI 正在看…',async()=>{ss.d[key]=await ai(coach(c.L,'B2')+'\n'+pr,'quick')});return}
+ case 'f432start':P.sess.d.t0=Date.now();break;
+ case 'f432done':{const d=P.sess.d,val=(document.getElementById('f')||{}).value||'';d.r432=(d.r432||[]).concat({used:Math.round((Date.now()-d.t0)/1000),words:normW(val).length});delete d.t0;break}
+ }
+ render();
+});
+view.addEventListener('change',e=>{if(e.target.id==='importFile'&&e.target.files[0]){e.target.files[0].text().then(t=>{const d=JSON.parse(t);if(!d||!Array.isArray(d.topics))throw 0;DB={topics:d.topics};save();testMsg='';errMsg='';alertMsg('已导入 '+d.topics.length+' 个主题')}).catch(()=>{errMsg='这个文件不是有效的备份';render()});return}if(e.target.id==='newName')X.newName=e.target.value});
+
+/* ---------- long-press gloss ---------- */
+let lp=null;
+function openGloss(el){
+ const word=el.textContent.replace(/^[«"'(\[]+|[»"'),.;:!?\]]+$/g,'');if(!word)return;
+ const host=el.closest('[data-lang]');const lang=(host&&host.dataset.lang)||X.lang;const sent=(el.closest('p,td,.tok,button')||el).textContent.slice(0,400);
+ const sh=$('#sheet'),inn=$('#sheetIn');
+ inn.innerHTML=`<div class="row" style="justify-content:space-between"><b style="font-size:20px">${esc(word)}</b><button class="btn quiet" id="shClose" style="min-height:40px;padding:6px 14px">关闭</button></div><div class="busy"><i></i>查询中…</div>`;sh.classList.add('open');
+ if(!cap.sample){inn.querySelector('.busy').textContent='需要在 Claude 里打开这个页面才能查询。';return}
+ ai(`Learner of ${LN[lang]}. Word or phrase: "${word}" in the sentence: "${sent}". Explain it in simple ${LN[lang]} like a learner's dictionary, for THIS context. Return {"gloss":"…","coll":["2-4 common collocations"],"ex":"one more short natural example sentence"}`,'quick')
+ .then(r=>{const b=inn.querySelector('.busy');if(!b)return;const d=document.createElement('div');
+  d.innerHTML=`<p class="tgt">${esc(r.gloss)}</p>${arr(r.coll).length?`<div class="lbl">常见搭配</div><p>${arr(r.coll).map(c=>`<span class="chip">${esc(c)}</span>`).join(' ')}</p>`:''}<div class="lbl">原句</div><p><i>${esc(sent)}</i></p>${r.ex?`<div class="lbl">再一个例子</div><p>${esc(r.ex)}</p>`:''}`;b.replaceWith(d)})
+ .catch(()=>{const b=inn.querySelector('.busy');if(b)b.textContent='没查到，再试一次。'});
+}
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('.w');if(!w)return;clearTimeout(lp);lp=setTimeout(()=>{lp=null;openGloss(w)},450)});
+['pointerup','pointerleave','pointercancel','scroll'].forEach(n=>document.addEventListener(n,()=>{clearTimeout(lp)},true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.w'))e.preventDefault()});
+document.addEventListener('dblclick',e=>{const w=e.target.closest('.w');if(w)openGloss(w)});
+document.addEventListener('click',e=>{if(e.target.id==='shClose')$('#sheet').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('open')});
+
+function paintMic(){document.querySelectorAll('[data-act=mic]').forEach(b=>{const on=listening&&micTarget===b.dataset.id;b.classList.toggle('live',on);b.innerHTML=on?ICON.stop:ICON.mic;b.setAttribute('aria-label',on?'停止':'语音输入')});if(!listening){const p=$('#partial');if(p)p.textContent=''}}
+
+function curLang(){if(tab==='sim')return S.phase==='review'&&S.review?S.review.lang:S.lang;if(tab==='practice'){const t=P.sess?topic(P.sess.units[P.sess.ui]?P.sess.units[P.sess.ui].tid:P.sess.tid):topic(P.topicId);if(t)return t.lang}return X.lang}
+const BCP={fr:'fr-FR',en:'en-US'};
+function browserTTS(){if(!('speechSynthesis' in window))return null;return {speak:(t,o)=>new Promise((res,rej)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const l=BCP[(o&&o.language)||'fr']||'fr-FR';u.lang=l;u.rate=(o&&o.rate)||1;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith(l.slice(0,2)));if(v)u.voice=v;u.onend=res;u.onerror=rej;speechSynthesis.speak(u)}catch(e){rej(e)}})}}
+function browserDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,fin=()=>{},par=()=>{},st=()=>{};
+ return {onFinal:f=>fin=f,onPartial:f=>par=f,onState:f=>st=f,
+  start(){return new Promise((res,rej)=>{try{rec=new SR();rec.lang=BCP[curLang()]||'fr-FR';rec.interimResults=true;rec.continuous=true;
+   rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin({text:r[0].transcript.trim()});else it+=r[0].transcript}par({text:it})};
+   rec.onend=()=>{st({state:'idle',reason:'stopped'})};rec.onerror=ev=>{st({state:'idle',reason:ev.error});if(ev.error==='not-allowed')rej({code:'not_granted'})};
+   rec.start();st({state:'listening'});res()}catch(e){rej(e)}})},
+  stop(){return new Promise(r=>{try{rec&&rec.stop()}catch(e){}setTimeout(r,300)})}}}
+function wireDict(dic){cap.dict=dic;
+ dic.onFinal(({text})=>{const el=micTarget&&document.getElementById(micTarget);if(el){el.value=(el.value?el.value+' ':'')+text;readInputs()}const p=$('#partial');if(p)p.textContent=''});
+ dic.onPartial(({text})=>{const p=$('#partial');if(p)p.textContent=text});
+ dic.onState(({state})=>{listening=state==='listening';paintMic()})}
+cap.tts=browserTTS();{const d=browserDict();if(d)wireDict(d)}
+if(!aiReady()){tab='settings';prevTab='express';testMsg='第一次使用：先填入 AI 的 API Key，再点「测试连接」。'}
+render();
+(async()=>{
+ const c=window.claude;if(!c||typeof c.use!=='function')return;
+ const get=n=>Promise.resolve().then(()=>c.use(n)).catch(()=>null);
+ const [smp,tts,dic,db,user]=await Promise.all(['sample','tts','dictation','db','user'].map(get));
+ cap.sample=smp;if(tts)cap.tts=tts;
+ if(dic){cap.dict=dic;
+  dic.onFinal(({text})=>{const el=micTarget&&document.getElementById(micTarget);if(el){el.value=(el.value?el.value+' ':'')+text;readInputs()}const p=$('#partial');if(p)p.textContent=''});
+  dic.onPartial(({text})=>{const p=$('#partial');if(p)p.textContent=text});
+  dic.onState(({state})=>{listening=state==='listening';paintMic()})}
+ if(db&&user){try{const id=await user.id();if(id){cap.db=db;cap.uid=id;
+  const tm=setTimeout(()=>{syncNote='云端暂时连不上，先存在本机';paintSync()},10000);
+  const snap=await db.doc('data/users/'+id+'/state').get();clearTimeout(tm);
+  if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.topics))DB={topics:JSON.parse(JSON.stringify(d.topics))}}else if(DB.topics.length)save();
+  syncNote='已同步'}}catch(e){syncNote='本机保存'}}
+ if(!busy)render();
+})();
+}
+</script>
+</body>
+</html>
