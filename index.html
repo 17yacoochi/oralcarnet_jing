@@ -192,7 +192,7 @@ const aiReady=()=>!!(cap.sample||(AIC.key&&AIC.base&&AIC.model));
 function parseJSON(t){t=String(t||'').replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,'');const m=t.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:t)}
 async function callAPI(prompt,useFormat){
  const url0=AIC.base.replace(/\/+$/,'')+'/chat/completions';
- const url=AIC.proxy?AIC.proxy.replace(/\/+$/,'')+'/?target='+encodeURIComponent(url0):url0;
+ const px=AIC.proxy||(/\.vercel\.app$/.test(location.hostname)?'/api':'');const url=px?px.replace(/\/+$/,'')+'/?target='+encodeURIComponent(url0):url0;
  const body={model:AIC.model,messages:[{role:'system',content:'You output only valid JSON.'},{role:'user',content:prompt}],temperature:0.4};
  if(useFormat)body.response_format={type:'json_object'};
  let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+AIC.key},body:JSON.stringify(body)})}
